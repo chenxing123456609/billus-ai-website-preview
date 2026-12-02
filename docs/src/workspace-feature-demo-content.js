@@ -49,7 +49,7 @@ export const featureDemoLabels = {
 };
 
 export const featureDemoDescriptions = {
-  projects: copy('绿色鼠标将窗口外的PDF、Word、Excel和PPT文件拖入工作台对话输入框，随后输入设计需求', 'A green cursor drags PDF, Word, Excel and PPT files from outside the workspace window into its conversation input, then types the design request'),
+  projects: copy('绿色鼠标依次拖入PDF、Word、Excel和PPT文件，发送资料与设计需求，展示AI回复及图片生成示例', 'A green cursor brings in PDF, Word, Excel and PPT files in sequence, sends the references and request, then shows an assistant reply and an image-generation example'),
   knowledge: copy('将窗口外的家具图片拖入工作台对话输入框，再将两张外部参考图上传到无限画布并连线', 'Furniture images are dragged from outside the workspace window into its conversation input, then two external references are uploaded and connected on the infinite canvas'),
   outputs: copy('工作台依次输出效果图、视频、PPT、Word、HTML和报价表文件卡片的动画', 'Animation showing rendering, video, PPT, Word, HTML and quotation file cards produced by the workspace'),
 };
@@ -82,20 +82,33 @@ export const featureCanvasImages = [
   { name: featureDemoLabels.inspiration, image: assets + 'workspace-showcase/render.webp' },
 ];
 
-// Existing website assets illustrate input roles, rather than a recorded generation run.
+// User-supplied references illustrate input roles, rather than a recorded generation run.
 export const featureReferenceGeneration = {
   inputs: [
-    {name: featureDemoLabels.inspiration, role: copy('风格与配色参考', 'Style and color reference'), image: assets + 'workspace-showcase/render.webp', type: 'reference'},
-    {name: copy('材质参考.jpg', 'Material-reference.jpg'), role: copy('材质搭配参考', 'Material combination reference'), image: assets + 'workspace-showcase/color-material.webp', type: 'material'},
-    {name: copy('搭配参考.jpg', 'Furnishing-reference.jpg'), role: copy('家具与软装参考', 'Furniture and furnishing reference'), image: assets + 'workspace-showcase/furnishing.webp', type: 'furnishing'},
+    {name: copy('毛坯图.png', 'Unfinished-room.png'), role: copy('毛坯空间参考', 'Unfinished room reference'), image: assets + 'workspace-reference-inputs/unfinished-room-20261127.webp', type: 'shell'},
+    {name: copy('衣柜参考.webp', 'Wardrobe-reference.webp'), role: copy('木色与衣柜收纳参考', 'Wood tones and wardrobe storage reference'), image: assets + 'workspace-reference-inputs/wardrobe-reference-20261127.webp', type: 'wardrobe'},
+    {name: copy('局部修改.png', 'Bedroom-reference.png'), role: copy('卧室风格与软装参考', 'Bedroom style and furnishing reference'), image: assets + 'workspace-reference-inputs/bedroom-style-20261127.webp', type: 'bedroom'},
   ],
-  prompt: copy('结合这些参考图片中的风格、配色、材质与家具搭配，生成一版空间方案。', 'Create a spatial proposal using the style, colors, materials and furnishing ideas in these reference images.'),
+  prompt: copy('以毛坯图为基础，参考衣柜的木色与收纳形式，结合卧室效果图的风格与软装，生成一版空间方案。', 'Create a proposal from the unfinished room, using the wardrobe’s wood and storage and the bedroom’s style and furnishings.'),
   placeholder: copy('上传多张参考图片，描述想要的设计方向…', 'Upload multiple references and describe your design direction…'),
   loading: copy('正在结合多张参考图片生成方案…', 'Generating a proposal from the reference images…'),
   ready: copy('已参考这些图片生成方案，可继续对话调整。', 'A proposal based on these references is ready to refine in conversation.'),
   resultLabel: copy('多图参考生成示例', 'Multi-image reference generation example'),
   resultImage: assets + 'workspace-showcase/local-edit.webp',
   continue: copy('继续描述需要调整的布局、风格或材质…', 'Describe further changes to the layout, style or materials…'),
+};
+
+export const featureFileGeneration = {
+  duration: 14000,
+  prompt: copy('请结合需求、品牌规范、产品预算和历史方案，生成一版温暖自然的空间效果图。', 'Use the brief, brand guide, product budget and previous proposal to create a warm, natural spatial rendering.'),
+  placeholder: copy('拖入项目材料，在这里描述需求', 'Add project files and describe your request'),
+  received: copy('已收到四份资料，将结合项目需求、品牌规范、产品预算与历史方案梳理设计方向。', 'All four files received. I will use the brief, brand guide, product budget and previous proposal to develop the design direction.'),
+  loading: copy('正在结合项目资料生成空间效果图…', 'Creating a spatial rendering from the project files…'),
+  ready: copy('已生成首版空间效果图，可继续对话调整。', 'The first spatial rendering is ready to refine in conversation.'),
+  uploaded: copy('已发送', 'Sent'),
+  resultLabel: copy('项目资料生成示例', 'Project-file generation example'),
+  resultImage: assets + 'workspace-showcase/render.webp',
+  continue: copy('继续补充你的设计需求…', 'Add further design requirements…'),
 };
 
 export const featureImageCreationMedia = {

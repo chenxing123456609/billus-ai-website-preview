@@ -43,7 +43,7 @@ export function applySupportTutorials(content){
    }),
    section('model-square-terms','计费与服务说明','Billing and service terms','具体模型、价格基准、币种、计费单位及开票条件，以开通前双方确认的服务说明为准；模型广场与电脑客户端的账号、额度和功能范围分别核对。','Confirm models, pricing references, currency, billing units and invoicing terms in the agreed service details before activation. Check accounts, quotas and features separately for Model Square and the desktop app.'),
    section('model-square-next','继续了解','Continue exploring','进入模型广场产品页查看当前介绍，也可以先阅读使用政策和对应开发工具的配置教程。','Read the current Model Square product overview, usage policy and the setup guide for your development tool.',{
-    links:[link('查看模型广场','View Model Square','产品介绍与当前服务说明','Product overview and current service information','/products/api-model-square'),link('阅读使用政策','Read the usage policy','核对开通、计费与服务条件','Review access, billing and service terms','/support/usage-policy')]
+    links:[link('查看模型广场','View Model Square','产品介绍与当前服务说明','Product overview and current service information','/products/api-model-square'),link('阅读 Billus API使用政策','Read the Billus API usage policy','了解API适用范围与使用规范','Review the API scope and acceptable use','/support/usage-policy')]
    })
   ]
  };

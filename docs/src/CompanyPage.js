@@ -1,110 +1,106 @@
-import {companyPageContent} from './company-page-content.js';
-import {localizeTemplate} from './i18n.js';
+import {companyStoryContent} from './company-page-content.js';
+import {localizeTemplate,locale} from './i18n.js';
+import {aboutTranslations} from './about-translations.js';
+import RabbitParticleHead from './RabbitParticleHead.js';
+import {ref,computed,nextTick,onMounted,onBeforeUnmount} from '/billus-ai-website-preview/vendor/vue.esm-browser.prod.js';
 
 export default {
+  components: {RabbitParticleHead},
   emits: ['navigate'],
   setup() {
-    return {data: companyPageContent};
+    const scene=ref(null),profileHeading=ref(null);
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const phase=ref(motion.matches?'profile':'rabbit');
+    const revealed=computed(()=>phase.value!=='rabbit');
+    let timer=0,revealTimer=0,disposed=false,wheelTotal=0,lastWheel=0,touchY=null;
+    function reveal(event){
+      if(phase.value!=='rabbit')return;
+      clearTimeout(timer);clearTimeout(revealTimer);revealTimer=0;phase.value=motion.matches?'profile':'opening';
+      const finish=()=>{if(disposed)return;phase.value='profile';if(event)nextTick(()=>profileHeading.value?.focus({preventScroll:true}));};
+      if(motion.matches)finish();else timer=setTimeout(finish,2550);
+    }
+    function queueReveal(event){
+      if(phase.value!=='rabbit'||revealTimer)return;
+      if(motion.matches){reveal(event);return;}
+      // Leave the rabbit fully interactive for two seconds before the copy fade.
+      revealTimer=setTimeout(()=>{revealTimer=0;if(!disposed)reveal(event);},2000);
+    }
+    function replay(){
+      clearTimeout(timer);clearTimeout(revealTimer);revealTimer=0;wheelTotal=0;lastWheel=0;touchY=null;phase.value='closing';
+      timer=setTimeout(()=>{if(disposed)return;phase.value='rabbit';nextTick(()=>{scene.value?.focus({preventScroll:true});const header=document.querySelector('.site-header')?.getBoundingClientRect().height||0;scrollTo({top:Math.max(0,scene.value.getBoundingClientRect().top+scrollY-header),behavior:motion.matches?'auto':'smooth'});});},motion.matches?0:300);
+    }
+    function onWheel(event){
+      const bounds=scene.value?.getBoundingClientRect();
+      const headerBottom=document.querySelector('.site-header')?.getBoundingClientRect().bottom||0;
+      if(!bounds||bounds.top>=innerHeight||bounds.bottom<=headerBottom)return;
+      if(event.defaultPrevented||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+      if(event.target instanceof Element&&event.target.closest('dialog,[role="dialog"],.nav-dropdown[open],input,textarea,select,[contenteditable="true"]'))return;
+      if(phase.value==='opening'){if(event.cancelable)event.preventDefault();return;}
+      if(phase.value!=='rabbit')return;
+      const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
+      if(delta<=0){wheelTotal=0;return;}
+      if(event.cancelable)event.preventDefault();
+      const now=performance.now();if(now-lastWheel>220)wheelTotal=0;
+      wheelTotal+=delta;lastWheel=now;
+      // Scrolling is explicit intent; skip the delay used for rabbit hover.
+      if(wheelTotal>=32){wheelTotal=0;reveal();}
+    }
+    function onTouchStart(event){touchY=event.touches[0]?.clientY??null;}
+    function onTouchMove(event){
+      if(touchY===null||!event.touches.length)return;
+      if(phase.value==='opening'){if(event.cancelable)event.preventDefault();return;}
+      if(phase.value!=='rabbit')return;
+      const distance=touchY-event.touches[0].clientY;
+      if(distance<=0)return;
+      if(event.cancelable)event.preventDefault();
+      if(distance>=36)queueReveal();
+    }
+    function onTouchEnd(){touchY=null;}
+    function onKeyDown(event){
+      if(event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||!['ArrowDown','PageDown',' ','Spacebar'].includes(event.key))return;
+      if(event.target instanceof Element&&event.target.closest('a,button,input,textarea,select,[contenteditable="true"]'))return;
+      if(phase.value==='opening'){event.preventDefault();return;}
+      if(phase.value!=='rabbit')return;
+      event.preventDefault();queueReveal(event);
+    }
+    function onMotionChange(){if(motion.matches){clearTimeout(timer);clearTimeout(revealTimer);revealTimer=0;phase.value='profile';}}
+    onMounted(()=>{
+      motion.addEventListener('change',onMotionChange);
+      window.addEventListener('wheel',onWheel,{passive:false});
+      scene.value.addEventListener('touchstart',onTouchStart,{passive:true});
+      scene.value.addEventListener('touchmove',onTouchMove,{passive:false});
+      scene.value.addEventListener('touchend',onTouchEnd);
+      scene.value.addEventListener('touchcancel',onTouchEnd);
+      window.addEventListener('keydown',onKeyDown);
+      if(location.hash==='#company-approach')phase.value='profile';
+    });
+    onBeforeUnmount(()=>{
+      disposed=true;clearTimeout(timer);clearTimeout(revealTimer);motion.removeEventListener('change',onMotionChange);
+      window.removeEventListener('wheel',onWheel);
+      scene.value?.removeEventListener('touchstart',onTouchStart);
+      scene.value?.removeEventListener('touchmove',onTouchMove);
+      scene.value?.removeEventListener('touchend',onTouchEnd);
+      scene.value?.removeEventListener('touchcancel',onTouchEnd);
+      window.removeEventListener('keydown',onKeyDown);
+    });
+    const profileText=value=>locale.value==='en'?(aboutTranslations[value]||value):value;
+    return {data: companyStoryContent,profileText,scene,profileHeading,phase,revealed,replay,queueReveal};
   },
   template: localizeTemplate(`
-    <main id="main" class="about-company-page">
-      <section class="wrap company2-hero" aria-labelledby="company2-title">
-        <div class="company2-hero-copy">
-          <p class="company2-kicker">ABOUT BILLUS AI</p>
-          <p class="company2-positioning">{{data.hero.positioning}}</p>
-          <p class="company2-platform">{{data.hero.platform}}</p>
-          <h1 id="company2-title" aria-label="从空间方案，到采购订单">从空间方案，<br><span>到采购订单</span></h1>
-          <p class="company2-hero-lead">{{data.hero.lead}}</p>
-          <div class="company2-hero-actions">
-            <a class="button button-dark" href="#company-approach">了解我们的工作 <span aria-hidden="true">↓</span></a>
-            <a class="company2-text-link" href="/about/team" @click="$emit('navigate','/about/team',$event)">认识项目团队 <span aria-hidden="true">↗</span></a>
+    <main id="main" class="about-story-page">
+      <section ref="scene" class="about-story-hero about-story-scene" :data-phase="phase" :tabindex="revealed?-1:0" aria-labelledby="company-story-title" :aria-describedby="revealed?undefined:'company-scroll-hint'">
+        <rabbit-particle-head :disperse="revealed" @scatter-start="queueReveal()"></rabbit-particle-head>
+        <p class="sr-only" id="company-scroll-hint">向下滚动查看公司介绍</p>
+        <div class="about-story-hero-copy">
+          <h1 id="company-story-title">{{data.title}}</h1>
+          <p>{{data.tagline}}</p>
+        </div>
+        <article class="about-story-reading" id="company-approach" :aria-hidden="!revealed" :inert="!revealed" aria-labelledby="company-story-heading">
+          <header class="about-profile-heading"><h2 ref="profileHeading" id="company-story-heading" tabindex="-1">{{data.storyTitle}}</h2><button type="button" class="about-profile-replay" aria-label="重新查看代码兔" title="重新查看代码兔" @click="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></header>
+          <div class="about-company-copy">
+            <p v-for="(paragraph,index) in data.paragraphs" :key="paragraph" :style="{'--paragraph-index':index}" v-text="profileText(paragraph)"></p>
           </div>
-          <p class="company2-legal">{{data.hero.legalName}}</p>
-        </div>
-        <figure class="company2-visual">
-          <img src="/billus-ai-website-preview/assets/industries/interior-20261123.webp" alt="空间材料与室内设计场景示意" width="1920" height="1280" fetchpriority="high">
-          <figcaption><span>BILLUS AI / SPATIAL DESIGN</span><span>空间项目视觉示意</span></figcaption>
-        </figure>
-      </section>
-
-      <section class="company2-intro" id="company-approach" aria-labelledby="company2-intro-title">
-        <div class="wrap company2-intro-grid">
-          <p class="company2-section-index">01 / COMPANY</p>
-          <div>
-            <h2 id="company2-intro-title">{{data.introduction.title}}</h2>
-            <p class="company2-brand-line">把未来，做成生活。</p>
-          </div>
-          <div class="company2-intro-body">
-            <p v-for="paragraph in data.introduction.paragraphs" :key="paragraph">{{paragraph}}</p>
-            <small>{{data.introduction.industries}}</small>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap company2-flow" aria-labelledby="company2-flow-title">
-        <div class="company2-section-heading">
-          <p class="company2-section-index">02 / WORKFLOW</p>
-          <h2 id="company2-flow-title">从项目需求，到可复核的成果</h2>
-          <p>围绕同一项目，逐步衔接设计表达与业务资料。</p>
-        </div>
-        <ol class="company2-flow-list">
-          <li v-for="(step,index) in data.workflow" :key="step.title">
-            <span class="company2-flow-number">0{{index+1}}</span>
-            <h3>{{step.title}}</h3>
-            <p>{{step.body}}</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="company2-products" aria-labelledby="company2-products-title">
-        <div class="wrap">
-          <div class="company2-section-heading">
-            <p class="company2-section-index">03 / PRODUCTS</p>
-            <h2 id="company2-products-title">面向不同任务的产品与服务</h2>
-          </div>
-          <div class="company2-product-grid">
-            <article v-for="(product,index) in data.products" :key="product.name" class="company2-product" :class="'company2-product-'+index">
-              <p class="company2-product-form">{{product.form}}</p>
-              <h3>{{product.name}}</h3>
-              <p>{{product.body}}</p>
-              <a v-if="product.path" :href="product.path" @click="$emit('navigate',product.path,$event)">了解产品 <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap company2-enterprise" aria-labelledby="company2-enterprise-title">
-        <div class="company2-enterprise-heading">
-          <p class="company2-section-index">04 / ENTERPRISE</p>
-          <h2 id="company2-enterprise-title">让企业资料，成为工作依据</h2>
-          <p>把品牌、商品与业务规则接入项目，按实际范围配置。</p>
-        </div>
-        <div class="company2-enterprise-list">
-          <article v-for="item in data.enterprise" :key="item.title">
-            <h3>{{item.title}}</h3>
-            <p>{{item.body}}</p>
-          </article>
-        </div>
-        <p class="company2-enterprise-note">资料授权、版本、价格和交付范围由项目双方确认。</p>
-      </section>
-
-      <section class="company2-progress" aria-labelledby="company2-progress-title">
-        <div class="wrap company2-progress-inner">
-          <p class="company2-section-index">阶段进展</p>
-          <h2 id="company2-progress-title">在真实项目中，持续完善能力。</h2>
-          <p>{{data.progress}}</p>
-        </div>
-      </section>
-
-      <section class="wrap company2-closing" aria-labelledby="company2-closing-title">
-        <div>
-          <p class="company2-section-index">WORK WITH BILLUS</p>
-          <h2 id="company2-closing-title">从你的项目开始，讨论下一步。</h2>
-        </div>
-        <div class="company2-closing-links">
-          <a href="/about/team" @click="$emit('navigate','/about/team',$event)">认识项目团队 ↗</a>
-          <a class="button button-dark" href="/contact-sales" @click="$emit('navigate','/contact-sales',$event)">联系销售 <span aria-hidden="true">↗</span></a>
-        </div>
+        </article>
       </section>
     </main>
   `),

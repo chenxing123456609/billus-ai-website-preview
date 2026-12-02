@@ -57,6 +57,11 @@ const paths={
  check:'m5 12 4 4L19 6',
  chat:'M4 4h16v12H9l-5 4V4Z',
  file:'M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6',
+ capResearch:"m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z",
+ capSpatial:"M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 0 1-1.125-1.125v-3.75ZM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-8.25ZM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-2.25Z",
+ capBrand:"M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z",
+ capProduct:"m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9",
+ capTeam:"M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z",
  menu:'M4 6h16M4 12h16M4 18h16'
 };
 const Icon={props:{name:String},setup(){return{paths}},template:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="paths[name] || paths.arrow"/></svg>'};
@@ -104,14 +109,15 @@ export default{
   const browserPath=()=>siteBase&&(location.pathname===siteBase||location.pathname.startsWith(siteBase+'/'))?(location.pathname.slice(siteBase.length)||'/'):location.pathname;
   const canonicalRoute=path=>{
    const normalized=path.replace(/\/$/,'')||'/';
-   return {'/':'/home','/support/developers':'/support/manual','/support/service-policy':'/support/usage-policy','/about':'/about/company'}[normalized]||normalized;
+   return {'/':'/home','/support/developers':'/support/manual','/support/updates':'/support/manual','/support/service-policy':'/support/usage-policy','/about':'/about/company','/contact-sales':'/home'}[normalized]||normalized;
   };
+  const initialContactRoute=browserPath().replace(/\/$/,'')==='/contact-sales';
   const currentPath=ref(canonicalRoute(browserPath()));
-  const routePages={"/": "home", "/home": "home", "/products/workspace": "workspace", "/products/workspace/enterprise": "enterprise", "/products/billus-agent": "workspace", "/products/api-model-square": "api", "/products/open-models": "openModels", "/products/open-models/downloads": "modelDownloads", "/support/manual": "manual", "/support/usage-notes": "usage", "/support/usage-policy": "policy", "/support/updates": "updates", "/about/company": "about", "/about/team": "team", "/about/news": "news", "/contact-sales": "sales"};
+  const routePages={"/": "home", "/home": "home", "/products/workspace": "workspace", "/products/workspace/enterprise": "enterprise", "/products/billus-agent": "workspace", "/products/api-model-square": "api", "/products/open-models": "openModels", "/products/open-models/downloads": "modelDownloads", "/support/manual": "manual", "/support/usage-notes": "usage", "/support/usage-policy": "policy", "/about/company": "about", "/about/team": "team", "/about/news": "news", "/contact-sales": "sales"};
   const page=computed(()=>currentPath.value.startsWith('/about/news/')?'news':currentPath.value.startsWith('/support/manual/')?'manual':routePages[currentPath.value]||'home');
-  const workspaceFeatures=useWorkspaceFeatureCarousel({page,index:workspaceTabIndex,count:workspaceShowcaseTabs.length,paused:workspaceTabPaused,durations:[23000,20500,20500]});
+  const workspaceFeatures=useWorkspaceFeatureCarousel({page,activePage:'workspace',index:workspaceTabIndex,count:workspaceShowcaseTabs.length,paused:workspaceTabPaused,durations:[31000,20500,20500]});
   const workspaceDemo=useWorkspaceDemo({page,slides:demoSlides,initialIndex:1});
-  const {root:demoRoot,video:demoVideo,index:demoIndex,paused:demoPaused,interacting:demoInteracting,selected:selectedDemoSlide,select:selectDemoSlide,toggle:toggleDemoPlayback,pointerEnter:onDemoPointerEnter,pointerLeave:onDemoPointerLeave,focusIn:onDemoFocusIn,focusOut:onDemoFocusOut,keydown:onDemoKeydown,videoPlay:onDemoVideoPlay,videoPause:onDemoVideoPause,videoEnded:onDemoVideoEnded}=workspaceDemo;
+  const {root:demoRoot,video:demoVideo,index:demoIndex,paused:demoPaused,interacting:demoInteracting,selected:selectedDemoSlide,canvasPlaying:demoCanvasPlaying,select:selectDemoSlide,toggle:toggleDemoPlayback,pointerEnter:onDemoPointerEnter,pointerLeave:onDemoPointerLeave,focusIn:onDemoFocusIn,focusOut:onDemoFocusOut,keydown:onDemoKeydown,videoPlay:onDemoVideoPlay,videoPause:onDemoVideoPause,videoEnded:onDemoVideoEnded}=workspaceDemo;
   const demoRail=useDemoRail({index:demoIndex,select:selectDemoSlide,count:demoSlides.length});
   const introDirection=ref('forward');
   watch(demoIndex,(next,previous)=>{introDirection.value=(next-previous+demoSlides.length)%demoSlides.length<=demoSlides.length/2?'forward':'backward';});
@@ -133,12 +139,8 @@ export default{
   onBeforeUnmount(()=>{if(homeTypeTimer)clearInterval(homeTypeTimer)});
   const supportDocKey=computed(()=>Object.entries(supportContent).find(([,doc])=>doc.path===currentPath.value)?.[0]||'overview');
   const newsSlug=computed(()=>currentPath.value.startsWith('/about/news/')?currentPath.value.slice('/about/news/'.length):'');
-  const homeNewsImages={
-   'enterprise-data-for-procurement':'/billus-ai-website-preview/assets/workspace-scene-render.webp',
-   'workspace-and-model-square':'/billus-ai-website-preview/assets/workspace-client-20261112.webp',
-  };
-  const latestNews=computed(()=>[...companyContent.news.items].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(item=>({...item,homeImage:homeNewsImages[item.slug]||item.image})));
-  const pageTitle=computed(()=>page.value==='enterprise'?'WORKSPACE 企业使用功能':['manual','usage','policy','updates'].includes(page.value)?supportContent[supportDocKey.value].title:page.value==='team'?companyContent.team.title:page.value==='news'?(companyContent.news.items.find(item=>item.slug===newsSlug.value)?.title||companyContent.news.title):page.value==='openModels'?'开源模型':page.value==='modelDownloads'?'往期模型':siteContent[page.value]?.title||(page.value==='workspace'?'毕鲁斯智能体':page.value==='api'?'API 模型广场':'把未来，做成生活。'));
+  const latestNews=computed(()=>[...companyContent.news.items].sort((a,b)=>(b.homeFeatured?1:0)-(a.homeFeatured?1:0)||b.date.localeCompare(a.date)).slice(0,6).map(item=>({...item,homeImage:item.image})));
+  const pageTitle=computed(()=>page.value==='enterprise'?'WORKSPACE 企业使用功能':['manual','usage','policy'].includes(page.value)?supportContent[supportDocKey.value].title:page.value==='team'?companyContent.team.title:page.value==='news'?(companyContent.news.items.find(item=>item.slug===newsSlug.value)?.title||companyContent.news.title):page.value==='openModels'?'开源模型':page.value==='modelDownloads'?'往期模型':siteContent[page.value]?.title||(page.value==='workspace'?'毕鲁斯智能体':page.value==='api'?'API 模型广场':'把未来，做成生活。'));
   const copiedFooter=ref(''),footerStatus=ref(''),selectedProduct=ref('毕鲁斯智能体');
   const guideTab=ref('install');
   const productAnchors=computed(()=>page.value==='workspace'?[{id:'workspace-overview',name:'产品介绍'},{id:'workspace-task',name:locale.value==='en'?'Project workflow':'完整任务'},{id:'workspace-faq',name:'使用须知'},{id:'workspace-install',name:'下载与安装'}]:[{id:'api-overview',name:'产品介绍'},{id:'api-benefits',name:'服务优势'},{id:'api-guide',name:'使用帮助'},{id:'api-faq',name:'常见问题'}]);
@@ -149,7 +151,7 @@ export default{
    {title:'核对报价',body:'明确单位、基准与实际结算规则。'},
    {title:'测试合作',body:'验证实际需求，再确定合作安排。'}
   ];
-  watch(page,value=>{homeScroll.setEnabled(value==='home');if(value!=='home')stopClientLogoRotation();},{immediate:true,flush:'sync'});
+  watch(page,value=>{homeScroll.setEnabled(['home','workspace','api'].includes(value),value);if(value!=='home')stopClientLogoRotation();},{immediate:true,flush:'sync'});
   onBeforeUnmount(()=>homeScroll.dispose());
   function scrollToRoute(){
    nextTick(()=>requestAnimationFrame(()=>{
@@ -163,6 +165,7 @@ export default{
    event?.preventDefault();
    const url=new URL(to,location.origin);
    const routePath=siteBase&&url.pathname.startsWith(siteBase+'/')?url.pathname.slice(siteBase.length):url.pathname;
+   if(routePath.replace(/\/$/,'')==='/contact-sales'){openModal('qr-support');return;}
    history.pushState({},'',siteBase+routePath+url.search+url.hash);
    currentPath.value=canonicalRoute(routePath);
    menuOpen.value=false;
@@ -172,7 +175,7 @@ export default{
   function onPop(){currentPath.value=canonicalRoute(browserPath());if(currentPath.value!==browserPath())history.replaceState({},'',siteBase+currentPath.value+location.search+location.hash);menuOpen.value=false;scrollToRoute()}
   addEventListener('popstate',onPop);
   onBeforeUnmount(()=>{removeEventListener('popstate',onPop);motion.dispose();headerScroll.dispose()});
-  onMounted(()=>{if(currentPath.value!==browserPath())history.replaceState({},'',siteBase+currentPath.value+location.search+location.hash);if(location.hash)scrollToRoute();requestAnimationFrame(()=>{motion.refresh();headerScroll.refresh()})});
+  onMounted(()=>{if(currentPath.value!==browserPath())history.replaceState({},'',siteBase+currentPath.value+location.search+location.hash);if(location.hash)scrollToRoute();if(initialContactRoute)nextTick(()=>openModal('qr-support'));requestAnimationFrame(()=>{motion.refresh();headerScroll.refresh()})});
   watch(currentPath,()=>nextTick(()=>requestAnimationFrame(()=>{motion.refresh();headerScroll.refresh()})));
   watch([pageTitle,locale],([title])=>{document.title=t(title)+' · Billus AI';document.querySelector('meta[name=description]')?.setAttribute('content',t('Billus AI 美好生活产业的智能缔造者，智能体驱动的供应链采购平台。'))},{immediate:true});
   function hoverProducts(event,open){
@@ -216,6 +219,6 @@ export default{
   function closeModal(){dialog.value.close();activeModal.value=''}
   function backdropClose(e){if(e.target===dialog.value)closeModal()}
   function submitRequest(){requestSent.value=true}
-  return{closingBrandRoot,closingBrandPhase,closingBrandTyped,finishClosingBrandEntrance,featureDemoRef,featureDemoStep,selectFeatureDemoStep,clientLogoHovered,startClientLogoRotation,stopClientLogoRotation,clientLogoStep,clientLogoTrack,clientLogoDuration,nextClientLogoPage,homeApiModels,workspaceTitleDirection,workspaceFeatureRoot:workspaceFeatures.root,workspaceFeaturePlaying:workspaceFeatures.playing,onWorkspaceFeaturePointerEnter:workspaceFeatures.pointerEnter,onWorkspaceFeaturePointerLeave:workspaceFeatures.pointerLeave,onWorkspaceFeatureFocusIn:workspaceFeatures.focusIn,onWorkspaceFeatureFocusOut:workspaceFeatures.focusOut,demoRailRoot:demoRail.root,onDemoRailKeydown:demoRail.keydown,introDirection,demoRoot,demoVideo,selectedDemoSlide,toggleDemoPlayback,onDemoPointerEnter,onDemoPointerLeave,onDemoFocusIn,onDemoKeydown,onDemoVideoPlay,onDemoVideoPause,onDemoVideoEnded,sceneRoot:sceneCarousel.root,scenePlaying:sceneCarousel.playing,nextScene:sceneCarousel.next,onSceneKeydown:sceneCarousel.onKeydown,onSceneFocusIn:sceneCarousel.onFocusIn,onSceneFocusOut:sceneCarousel.onFocusOut,onSceneTouchStart:sceneCarousel.onTouchStart,onSceneTouchEnd:sceneCarousel.onTouchEnd,syncDropdown,closeDropdown,closeDropdownOnBlur,closeNavigation,toggleNavigation,homeApiFeatures,homeApiPricing,clientLogos,latestNews,typedHomeTitle,homeTypeDone,demoSlides,demoIndex,demoPaused,demoInteracting,selectDemoSlide,onDemoFocusOut,workspaceShowcaseTabs,workspaceHighlights,workspaceTabIndex,selectedWorkspaceTab,selectWorkspaceTab,onWorkspaceTabKeydown,productLinks,supportDocKey,newsSlug,locale,toggleLocale,requestPatch,requestDownload,visitApi,openModelLink,selectedModel,workspaceInstallSteps,guideTab,stepGuide,productAnchors,apiGuideTabs,apiSetupSteps,apiUsageNotes,apiPolicyOverview,page,navigate,hoverProducts,copiedFooter,footerStatus,copyFooter,selectedProduct,workspaceFaq,apiAdvantages,apiFaq,apiFlow,menuOpen,activeScene,compare,scenes,selectedScene,chooseScene,steps,activeModal,dialog,openModal,closeModal,backdropClose,requestSent,contactName,contactWay,submitRequest};
+  return{closingBrandRoot,closingBrandPhase,closingBrandTyped,finishClosingBrandEntrance,featureDemoRef,featureDemoStep,selectFeatureDemoStep,clientLogoHovered,startClientLogoRotation,stopClientLogoRotation,clientLogoStep,clientLogoTrack,clientLogoDuration,nextClientLogoPage,homeApiModels,workspaceTitleDirection,workspaceFeatureRoot:workspaceFeatures.root,workspaceFeaturePlaying:workspaceFeatures.playing,onWorkspaceFeaturePointerEnter:workspaceFeatures.pointerEnter,onWorkspaceFeaturePointerLeave:workspaceFeatures.pointerLeave,onWorkspaceFeatureFocusIn:workspaceFeatures.focusIn,onWorkspaceFeatureFocusOut:workspaceFeatures.focusOut,demoRailRoot:demoRail.root,onDemoRailKeydown:demoRail.keydown,introDirection,demoRoot,demoVideo,selectedDemoSlide,toggleDemoPlayback,onDemoPointerEnter,onDemoPointerLeave,onDemoFocusIn,onDemoKeydown,onDemoVideoPlay,onDemoVideoPause,onDemoVideoEnded,sceneRoot:sceneCarousel.root,scenePlaying:sceneCarousel.playing,nextScene:sceneCarousel.next,onSceneKeydown:sceneCarousel.onKeydown,onSceneFocusIn:sceneCarousel.onFocusIn,onSceneFocusOut:sceneCarousel.onFocusOut,onSceneTouchStart:sceneCarousel.onTouchStart,onSceneTouchEnd:sceneCarousel.onTouchEnd,syncDropdown,closeDropdown,closeDropdownOnBlur,closeNavigation,toggleNavigation,homeApiFeatures,homeApiPricing,clientLogos,latestNews,typedHomeTitle,homeTypeDone,demoSlides,demoCanvasPlaying,demoIndex,demoPaused,demoInteracting,selectDemoSlide,onDemoFocusOut,workspaceShowcaseTabs,workspaceHighlights,workspaceTabIndex,selectedWorkspaceTab,selectWorkspaceTab,onWorkspaceTabKeydown,productLinks,supportDocKey,newsSlug,locale,toggleLocale,requestPatch,requestDownload,visitApi,openModelLink,selectedModel,workspaceInstallSteps,guideTab,stepGuide,productAnchors,apiGuideTabs,apiSetupSteps,apiUsageNotes,apiPolicyOverview,page,navigate,hoverProducts,copiedFooter,footerStatus,copyFooter,selectedProduct,workspaceFaq,apiAdvantages,apiFaq,apiFlow,menuOpen,activeScene,compare,scenes,selectedScene,chooseScene,steps,activeModal,dialog,openModal,closeModal,backdropClose,requestSent,contactName,contactWay,submitRequest};
  }
 };

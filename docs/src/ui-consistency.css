@@ -1,0 +1,66 @@
+/* Canonical product roles. Keep home branding and document typography scoped. */
+:root {
+  --bl-product-title-size: 36px;
+  --bl-product-title-leading: 48px;
+  --bl-product-action-height: 52px;
+  --bl-product-action-size: 16px;
+  --bl-important-note-size: 14px;
+}
+.site .product-ui .product-section-title,
+.site .product-ui #workspace-title.product-section-title {
+  font-size: var(--bl-product-title-size);
+  line-height: var(--bl-product-title-leading);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.site .product-ui .product-hero-actions { align-items: stretch; }
+.site .product-ui .product-hero-actions > .button {
+  height: auto;
+  min-height: var(--bl-product-action-height);
+  padding: 12px 24px;
+  border-radius: var(--bl-radius-pill, 999px);
+  font-size: var(--bl-product-action-size);
+  line-height: 24px;
+  font-weight: 700;
+  gap: 8px;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+.site .product-ui .product-hero-actions > .button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.site .product-ui :is(.workspace-model-note, .balance-footnote) {
+  font-size: var(--bl-important-note-size);
+  line-height: 24px;
+  text-wrap: wrap;
+}
+.site #home-overview .workspace-demo-thumbs { flex: 1 1 0; }
+.site #home-overview .workspace-demo-playback {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--bl-control, #7a877a);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bl-brand, #337a27);
+  touch-action: manipulation;
+}
+.site #home-overview .workspace-demo-playback svg { width: 20px; height: 20px; }
+.site #home-overview .workspace-demo-playback:hover,
+.site #home-overview .workspace-demo-playback[aria-pressed=true] { background: var(--bl-tint, #e7f1e1); }
+@media (max-width: 800px) {
+  :root {
+    --bl-product-title-size: 28px;
+    --bl-product-title-leading: 38px;
+    --bl-product-action-height: 48px;
+  }
+  .site .product-ui .product-hero-actions > .button { padding: 10px 16px; }
+  .site .product-ui .product-hero-actions > .button svg { width: 18px; height: 18px; }
+}

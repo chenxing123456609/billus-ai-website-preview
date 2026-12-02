@@ -5,7 +5,7 @@ export default{
  props:{pageKey:{type:String,required:true}},
  emits:['navigate','download','visit-api','contact'],
  setup(props,{emit}){
-  const supportKeys=['manual','usage','policy','updates'];
+  const supportKeys=['manual','usage','policy','updates'].filter(key=>siteContent[key]);
   const supportNav=supportKeys.map(key=>({key,path:siteContent[key].path,title:siteContent[key].title}));
   const data=computed(()=>siteContent[props.pageKey]||siteContent.manual);
   const isSupport=computed(()=>supportKeys.includes(props.pageKey));

@@ -295,12 +295,13 @@
 
 .site #workspace .workspace-feature-tabs{background:#f5f6f8;border:1px solid #f0f1f4;border-radius:999px;padding:4px;gap:4px}
 
-/* Two images provide distinct inputs: appearance reference and floor-plan layout. */
+/* The uploaded room, wardrobe and bedroom images keep their complete framing. */
 .sequence-reference-request{position:absolute;top:54px;right:22px;width:430px;max-width:calc(100% - 44px);padding:10px 12px 8px;border-radius:11px 11px 0 11px;background:#f0f5eb}
 .sequence-reference-inputs{display:flex;gap:10px;min-height:82px}
 .sequence-reference-inputs>figure{flex:1 1 0;min-width:0;margin:0;border:1px solid #dfe7d8;border-radius:7px;background:#fff;overflow:hidden;animation:sequence-delivery-appear .3s ease-out both}
 .sequence-reference-inputs img{display:block;width:100%;height:60px;object-fit:cover}
 .sequence-reference-inputs .plan img{object-fit:contain;padding:3px;background:#fff}
+.sequence-reference-inputs :is(.shell,.wardrobe,.bedroom) img{object-fit:contain;background:#f8faf6}
 .site .sequence-reference-chat .sequence-reference-inputs figcaption{display:block;min-height:20px;padding:3px 6px;font-size:10px;line-height:14px;color:#6c7c60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sequence-reference-prompt{min-height:1.6em;margin:8px 0 0;font-size:11px;line-height:1.6;color:#53684a}
 .sequence-reference-answer{position:absolute;left:22px;right:22px;top:211px;margin:0;display:flex;align-items:baseline;gap:7px;font-size:11px;line-height:1.7;color:#718365}
@@ -311,6 +312,28 @@
 .sequence-input.sequence-reference-composer{height:64px;padding:9px 14px}
 .sequence-reference-composer>p{font-size:10px!important;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.sequence-reference-inputs>figure,.sequence-reference-result{animation:none}}
+
+/* A complete file-to-image conversation follows the four existing file arrivals. */
+.sequence-file-conversation{position:absolute;inset:50px 22px 104px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dce7d3 transparent;padding:0 4px 4px 0}
+.sequence-file-user-message{align-self:flex-end;flex:none;width:94%;max-width:94%;padding:9px 11px;border-radius:11px 11px 0 11px;background:#f0f5eb;animation:sequence-delivery-appear 200ms ease-out both}
+.sequence-file-attachments,.sequence-file-pending{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.sequence-file-attachment{display:flex;align-items:center;gap:6px;min-width:0;padding:6px;border:1px solid #e4eadf;border-radius:6px;background:#fff;animation:sequence-delivery-appear 180ms ease-out both}
+.sequence-file-attachment>.sequence-file{flex:none;width:22px;height:29px;font-size:13px}
+.sequence-file-attachment>span:last-child{min-width:0;color:#65735d;font-size:9px;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sequence-file-attachment small{display:block;color:#89977f;font-size:8px;line-height:12px}
+.sequence-file-assistant{display:flex;align-items:baseline;flex:none;gap:8px;width:100%;margin:0;font-size:11px;line-height:18px;color:#697e5c;animation:sequence-delivery-appear 200ms ease-out both}
+.sequence-file-assistant>.sequence-answer-dot{flex:none;align-self:center}
+.sequence-file-prompt{width:auto;max-width:88%;font-size:11px;line-height:18px;color:#53684a}
+.sequence-file-result{flex:none;max-width:100%;width:210px;margin:0;border:1px solid #e1e8db;border-radius:8px;overflow:hidden;background:#fff;animation:sequence-delivery-appear 250ms ease-out both}
+.sequence-file-result>img{display:block;width:100%;height:96px;object-fit:cover}
+.site .sequence-file-chat .sequence-file-result>figcaption{display:flex;justify-content:space-between;gap:6px;padding:5px 7px;font-size:9px;line-height:15px;color:#65795a}
+.sequence-file-result>figcaption>span{flex:none;color:#849677;font-size:8px}
+.sequence-input.sequence-file-composer{height:76px;padding:10px 14px}
+.sequence-input.sequence-file-composer.has-attachments{height:112px}
+.sequence-input.sequence-file-composer>.sequence-file-pending{position:static;font-size:inherit;color:inherit}
+.sequence-file-composer .sequence-file-attachment{min-height:43px}
+.feature-sequence[data-mode="projects-0"][data-playing=false] .sequence-flying-file{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sequence-file-chat :is(.sequence-file-user-message,.sequence-file-attachment,.sequence-file-assistant,.sequence-file-result){animation:none}}
 
 /* The three entry points describe the designer's before/during/after workflow. */
 .site #workspace .workspace-feature-tabs button{display:flex;align-items:center;justify-content:center;gap:8px}

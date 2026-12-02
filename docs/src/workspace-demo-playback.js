@@ -6,6 +6,7 @@ export function useWorkspaceDemo({page,slides,initialIndex=1,activePage='home',i
  const hovered=ref(false),focused=ref(false),visible=ref(false),hidden=ref(false),reduced=ref(false);
  const interacting=computed(()=>hovered.value||focused.value);
  const selected=computed(()=>slides[index.value]||slides[0]);
+ const canvasPlaying=computed(()=>page.value===activePage&&visible.value&&!hidden.value&&!paused.value&&!reduced.value);
  const ignoredPauses=new WeakSet();
  let timer=null,observer=null,motionQuery=null,revision=0,alive=true,lastVideo=null,explicitVideoPlay=false;
  function clearTimer(){if(timer){clearTimeout(timer);timer=null;}}
@@ -104,5 +105,5 @@ export function useWorkspaceDemo({page,slides,initialIndex=1,activePage='home',i
   motionQuery?.removeEventListener('change',motionChange);
   document.removeEventListener('visibilitychange',visibilityChange);
  });
- return{root,video,index,paused,interacting,selected,select,toggle,pointerEnter,pointerLeave,focusIn,focusOut,keydown,videoPlay,videoPause,videoEnded};
+ return{root,video,index,paused,interacting,selected,canvasPlaying,select,toggle,pointerEnter,pointerLeave,focusIn,focusOut,keydown,videoPlay,videoPause,videoEnded};
 }

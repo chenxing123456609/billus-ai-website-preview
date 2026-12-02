@@ -34,13 +34,13 @@ export default {
       <div class="workspace-demo-chat" role="group" :aria-label="text('当前演示对话','Current demonstration dialogue')">
        <div class="workspace-demo-prompt" :key="selected.id+'-prompt'">{{t(selected.prompt)}}</div>
        <div class="workspace-demo-response"><span :key="selected.id+'-reply'">{{t(selected.reply)}}</span></div>
-       <img v-if="!selected.format" class="workspace-demo-plan" :src="selected.image" width="1224" height="1080" alt=""><div v-else class="workspace-demo-file-card"><span class="task-file-glyph" aria-hidden="true">{{selected.format}}</span><strong>{{selected.format}}</strong><span>{{t(selected.attachment)}}</span><small>{{text('成果预览','Output preview')}}</small></div>
+       <img v-if="!selected.format" class="workspace-demo-plan" :src="selected.chatImage||selected.image" width="1224" height="1080" alt=""><div v-else class="workspace-demo-file-card"><span class="task-file-glyph" aria-hidden="true">{{selected.format}}</span><strong>{{selected.format}}</strong><span>{{t(selected.attachment)}}</span><small>{{text('成果预览','Output preview')}}</small></div>
        <div class="workspace-demo-input" aria-hidden="true">{{text('继续描述你的想法…','Keep describing your idea…')}} <span>↑</span></div>
       </div>
       <div class="workspace-demo-stage"><div class="workspace-demo-stage-heading"><strong>{{t(selected.title)}}</strong><span>{{String(index+1).padStart(2,'0')}} / {{String(slides.length).padStart(2,'0')}}</span></div>
        <div class="workspace-demo-image-stage" :class="{'is-video':selected.type==='video'}" :data-demo-id="selected.id">
         <img v-if="selected.type==='image'&&!selected.compareBefore" :key="selected.id" class="is-current" :src="selected.image" :alt="t(selected.title)+' · '+text('项目演示素材','Project demonstration')" width="1500" height="1125" decoding="async">
-        <infinite-canvas-demo v-if="selected.type==='canvas'" :key="selected.id"></infinite-canvas-demo>
+        <infinite-canvas-demo v-if="selected.type==='canvas'" :key="selected.id" :playing="canvasPlaying"></infinite-canvas-demo>
         <workspace-image-compare v-if="selected.compareBefore" :before="selected.compareBefore" :after="selected.image" :before-label="text('修改前','Before')" :after-label="text('修改后','After')"></workspace-image-compare>
         <video v-if="selected.type==='video'" :key="selected.id" ref="video" class="workspace-demo-video" :src="selected.video" :poster="selected.image" controls muted playsinline preload="metadata" :aria-label="t(selected.title)+' · '+text('项目演示素材','Project demonstration')" @play="videoPlay" @pause="videoPause($event)" @ended="videoEnded"></video>
        </div>

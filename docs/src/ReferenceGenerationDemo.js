@@ -5,7 +5,7 @@ import {featureReferenceGeneration as content} from './workspace-feature-demo-co
 export default{
  props:{elapsed:Number,reduced:Boolean},
  setup(props){
-  const typed=computed(()=>Array.from(t(content.prompt)).slice(0,props.reduced?999:Math.max(0,Math.floor((props.elapsed-1200)/25))).join(''));
+  const typed=computed(()=>{const text=Array.from(t(content.prompt));const progress=props.reduced?1:Math.min(1,Math.max(0,(props.elapsed-1200)/1900));return text.slice(0,Math.floor(text.length*progress)).join('')});
   return{content,typed,t};
  },
  template:`<div class="sequence-chat sequence-reference-chat">

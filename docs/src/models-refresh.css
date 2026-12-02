@@ -115,6 +115,7 @@ html[lang=zh-CN] .site .home-brand-invitation .home-closing-brandline{white-spac
 .site .home-brand-invitation{position:relative;isolation:isolate;overflow:clip;--home-brand-lift:56px}
 .site .home-brand-invitation .home-closing-wordmark{position:relative;display:inline-grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;text-align:left}
 .site .home-brand-invitation .home-closing-brandline{display:inline-grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;text-align:left}
+html[lang=en] .site .home-brand-invitation :is(.home-closing-wordmark,.home-closing-brandline){text-align:center}
 .site .home-brand-invitation .home-closing-measure,.site .home-brand-invitation .home-closing-typed{grid-area:1 / 1;min-width:0}
 .site .home-brand-invitation .home-closing-measure{visibility:hidden}
 .site .home-brand-invitation[data-brand-phase]:not([data-brand-phase=complete]) #about-title{transform:translateY(var(--home-brand-lift))}

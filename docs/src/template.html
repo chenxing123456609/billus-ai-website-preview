@@ -6,7 +6,7 @@
   <nav id="primary-navigation" class="primary-nav" :class="{open:menuOpen}" aria-label="主要导航">
    <a class="nav-home" href="/home" @click="navigate('/home',$event)" :aria-current="page==='home'?'page':undefined">首页</a>
    <details class="nav-dropdown" @toggle="syncDropdown($event)" @focusout="closeDropdownOnBlur($event)" @keydown.esc="closeDropdown($event)" @mouseenter="hoverProducts($event,true)" @mouseleave="hoverProducts($event,false)"><summary>产品 <Icon name="chevronDown" class="nav-chevron" focusable="false"/></summary><div class="dropdown-panel"><a href="/products/workspace" @click="navigate('/products/workspace',$event)" :aria-current="page==='workspace'?'page':undefined"><strong>毕鲁斯智能体</strong><small>项目工作与成果交付</small></a><a href="/products/api-model-square" @click="navigate('/products/api-model-square',$event)" :aria-current="page==='api'?'page':undefined"><strong>毕鲁斯API开放平台</strong><small>模型接入与调用服务</small></a><a href="/products/open-models" @click="navigate('/products/open-models',$event)" :aria-current="['openModels','modelDownloads'].includes(page)?'page':undefined"><strong>开源模型</strong><small>公开模型与下载资料</small></a></div></details>
-   <details class="nav-dropdown support-dropdown" @toggle="syncDropdown($event)" @focusout="closeDropdownOnBlur($event)" @keydown.esc="closeDropdown($event)" @mouseenter="hoverProducts($event,true)" @mouseleave="hoverProducts($event,false)"><summary>服务支持 <Icon name="chevronDown" class="nav-chevron" focusable="false"/></summary><div class="dropdown-panel support-dropdown-panel"><a href="/support/manual" :aria-current="page==='manual'?'page':undefined" @click="navigate('/support/manual',$event)"><strong>功能手册</strong><small>智能体 · Claude Code · Codex 教程</small></a><a href="/support/usage-notes" :aria-current="page==='usage'?'page':undefined" @click="navigate('/support/usage-notes',$event)"><strong>注意事项</strong><small>使用前的准备与核对</small></a><a href="/support/usage-policy" :aria-current="page==='policy'?'page':undefined" @click="navigate('/support/usage-policy',$event)"><strong>使用政策</strong><small>开通、使用与售后说明</small></a><a href="/support/updates" :aria-current="page==='updates'?'page':undefined" @click="navigate('/support/updates',$event)"><strong>更新日志</strong><small>公开资料与官网更新</small></a></div></details>
+   <details class="nav-dropdown support-dropdown" @toggle="syncDropdown($event)" @focusout="closeDropdownOnBlur($event)" @keydown.esc="closeDropdown($event)" @mouseenter="hoverProducts($event,true)" @mouseleave="hoverProducts($event,false)"><summary>服务支持 <Icon name="chevronDown" class="nav-chevron" focusable="false"/></summary><div class="dropdown-panel support-dropdown-panel"><a href="/support/manual" :aria-current="page==='manual'?'page':undefined" @click="navigate('/support/manual',$event)"><strong>功能手册</strong><small>智能体 · Claude Code · Codex 教程</small></a><a href="/support/usage-notes" :aria-current="page==='usage'?'page':undefined" @click="navigate('/support/usage-notes',$event)"><strong>注意事项</strong><small>使用前的准备与核对</small></a><a href="/support/usage-policy" :aria-current="page==='policy'?'page':undefined" @click="navigate('/support/usage-policy',$event)"><strong>Billus API使用政策</strong><small>API适用范围与使用规范</small></a></div></details>
    <details class="nav-dropdown about-dropdown" @toggle="syncDropdown($event)" @focusout="closeDropdownOnBlur($event)" @keydown.esc="closeDropdown($event)" @mouseenter="hoverProducts($event,true)" @mouseleave="hoverProducts($event,false)"><summary>关于我们 <Icon name="chevronDown" class="nav-chevron" focusable="false"/></summary><div class="dropdown-panel"><a href="/about/company" :aria-current="page==='about'?'page':undefined" @click="navigate('/about/company',$event)"><strong>公司介绍</strong><small>品牌定位与业务方向</small></a><a href="/about/news" :aria-current="page==='news'?'page':undefined" @click="navigate('/about/news',$event)"><strong>新闻动态</strong><small>产品与公司最新消息</small></a></div></details>
    <details class="nav-dropdown sales-dropdown" @toggle="syncDropdown($event)" @focusout="closeDropdownOnBlur($event)" @mouseenter="hoverProducts($event,true)" @mouseleave="hoverProducts($event,false)" @keydown.esc="closeDropdown($event)" >
     <summary class="nav-sales" aria-haspopup="dialog" @focus="$event.currentTarget.parentElement.open=true" @click.prevent="openModal('qr-support')">联系销售</summary>
@@ -47,20 +47,20 @@
        <span class="workspace-demo-chat-tag">SPACE DESIGN</span>
        <div class="workspace-demo-prompt" :key="selectedDemoSlide.id+'-prompt'">{{selectedDemoSlide.prompt}}</div>
        <div class="workspace-demo-response"><span :key="selectedDemoSlide.id+'-reply'">{{selectedDemoSlide.reply}}</span></div>
-       <img v-if="!selectedDemoSlide.format" class="workspace-demo-plan" :src="selectedDemoSlide.image" width="1224" height="1080" alt=""><div v-else class="workspace-demo-file-card"><Icon :name="selectedDemoSlide.icon"/><strong>{{selectedDemoSlide.format}}</strong><span>{{selectedDemoSlide.attachment}}</span><small>成果预览</small></div>
+       <img v-if="!selectedDemoSlide.format" class="workspace-demo-plan" :src="selectedDemoSlide.chatImage||selectedDemoSlide.image" width="1224" height="1080" alt=""><div v-else class="workspace-demo-file-card"><Icon :name="selectedDemoSlide.icon"/><strong>{{selectedDemoSlide.format}}</strong><span>{{selectedDemoSlide.attachment}}</span><small>成果预览</small></div>
        <div class="workspace-demo-input" aria-hidden="true">继续描述你的想法… <span>↑</span></div>
       </div>
       <div class="workspace-demo-stage">
        <div class="workspace-demo-stage-heading"><strong>{{selectedDemoSlide.title}}</strong><span>{{String(demoIndex+1).padStart(2,'0')}} / {{String(demoSlides.length).padStart(2,'0')}}</span></div>
        <div class="workspace-demo-image-stage" :class="{'is-video':selectedDemoSlide.type==='video'}" :data-demo-id="selectedDemoSlide.id">
         <img v-for="(slide,i) in demoSlides" :key="slide.id" :class="{'is-current':demoIndex===i&&!slide.compareBefore&&slide.type!=='canvas'}" :src="slide.image" :alt="demoIndex===i&&slide.type!=='video'&&!slide.compareBefore?t(slide.title)+' · '+t('项目演示素材'):''" :aria-hidden="demoIndex!==i||slide.type==='video'||!!slide.compareBefore" width="1500" height="1125" decoding="async">
-        <infinite-canvas-demo v-if="selectedDemoSlide.type==='canvas'" :key="selectedDemoSlide.id"></infinite-canvas-demo>
+        <infinite-canvas-demo v-if="selectedDemoSlide.type==='canvas'" :key="selectedDemoSlide.id" :playing="demoCanvasPlaying"></infinite-canvas-demo>
         <workspace-image-compare v-if="selectedDemoSlide.compareBefore" :before="selectedDemoSlide.compareBefore" :after="selectedDemoSlide.image" :before-label="t('修改前')" :after-label="t('修改后')"></workspace-image-compare>
         <video v-if="selectedDemoSlide.type==='video'" :key="selectedDemoSlide.id" ref="demoVideo" class="workspace-demo-video" :src="selectedDemoSlide.video" :poster="selectedDemoSlide.image" controls muted playsinline preload="metadata" :aria-label="t(selectedDemoSlide.title)+' · '+t('项目演示素材')" @play="onDemoVideoPlay" @pause="onDemoVideoPause($event)" @ended="onDemoVideoEnded"></video>
        </div>
       </div>
      </div>
-     <div class="workspace-demo-controls"><div class="workspace-demo-thumbs" role="group" aria-label="选择演示步骤" @keydown="onDemoKeydown($event)"><button v-for="(slide,i) in demoSlides" :key="slide.id" type="button" :class="{'is-current':demoIndex===i}" :aria-label="t('查看演示步骤')+' '+(i+1)+'：'+t(slide.title)" :aria-pressed="demoIndex===i" @click="selectDemoSlide(i)"><img :src="slide.image" alt="" width="100" height="75" loading="lazy"><span v-if="slide.format" class="workspace-demo-thumb-format" aria-hidden="true">{{slide.format}}</span></button></div></div>
+     <div class="workspace-demo-controls"><div class="workspace-demo-thumbs" role="group" aria-label="选择演示步骤" @keydown="onDemoKeydown($event)"><button v-for="(slide,i) in demoSlides" :key="slide.id" type="button" :class="{'is-current':demoIndex===i}" :aria-label="t('查看演示步骤')+' '+(i+1)+'：'+t(slide.title)" :aria-pressed="demoIndex===i" @click="selectDemoSlide(i)"><img :src="slide.image" alt="" width="100" height="75" loading="lazy"><span v-if="slide.format" class="workspace-demo-thumb-format" aria-hidden="true">{{slide.format}}</span></button></div><button class="workspace-demo-playback" type="button" @click="toggleDemoPlayback" :aria-pressed="demoPaused" :aria-label="t(demoPaused?'继续工作台演示':'暂停工作台演示')" :title="t(demoPaused?'继续工作台演示':'暂停工作台演示')"><Icon :name="demoPaused?'play':'pause'"/></button></div>
     </div>
    </div>
    <div class="home-clients-strip" id="client-logos" role="region" aria-label="企业与机构标识" :class="{'is-hovering':clientLogoHovered}" :data-hover-playing="clientLogoHovered" @pointerenter="startClientLogoRotation($event)" @pointerleave="stopClientLogoRotation">
@@ -82,38 +82,17 @@
   <div class="wrap">
    <header class="home-video-heading">
     <h2 id="home-video-title">WORKSPACE视频介绍</h2>
-    <p class="home-video-description">从需求与参考资料开始，了解空间方案、连续修改、选品报价与成果整理的工作流程。</p>
+    <p class="home-video-description">从需求输入到成果交付，直观看见空间项目的工作流程。</p>
    </header>
    <div class="home-video-player"><video controls playsinline preload="metadata" width="1280" height="720" poster="/billus-ai-website-preview/assets/workspace-function-poster.webp" aria-label="毕鲁斯智能体功能介绍视频"><source src="/billus-ai-website-preview/assets/workspace-function-intro.mp4" type="video/mp4">您的浏览器暂不支持视频播放</video></div>
   </div>
  </section>
 
- <section ref="workspaceFeatureRoot" class="workspace-features wrap" id="workspace" aria-labelledby="workspace-title" @pointerenter="onWorkspaceFeaturePointerEnter" @pointerleave="onWorkspaceFeaturePointerLeave" @focusin="onWorkspaceFeatureFocusIn" @focusout="onWorkspaceFeatureFocusOut($event)">
-  <header class="workspace-feature-heading">
-   <h2 id="workspace-title" class="workspace-feature-fixed-title" :aria-label="t('WORKSPACE 让设计工作更高效')">WORKSPACE {{t('让设计工作')}}<span>{{locale==='en'?' ':''}}{{t('更高效')}}</span></h2>
-   <div class="workspace-feature-subtitles" :data-direction="workspaceTitleDirection" :aria-live="workspaceFeaturePlaying?'off':'polite'" aria-atomic="true">
-    <div v-for="item in workspaceShowcaseTabs" :key="item.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-measure" aria-hidden="true"><p class="workspace-feature-subtitle-title">{{(t(item.title)+' '+t(item.accent)).replace(/[，,]/g,' ')}}</p></div>
-    <transition name="workspace-stage-subtitle" mode="out-in"><div :key="selectedWorkspaceTab.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-current"><h3 id="workspace-stage-title" class="workspace-feature-subtitle-title">{{(t(selectedWorkspaceTab.title)+' '+t(selectedWorkspaceTab.accent)).replace(/[，,]/g,' ')}}</h3></div></transition>
-   </div>
-  </header>
-  <div class="workspace-feature-tabs" role="tablist" aria-label="创意构思、方案深化、成果交付">
-   <button v-for="(item,i) in workspaceShowcaseTabs" :key="item.id" role="tab" :id="'workspace-tab-'+item.id" aria-controls="workspace-feature-panel" :aria-selected="workspaceTabIndex===i" :tabindex="workspaceTabIndex===i?0:-1" @click="selectWorkspaceTab(i)" @keydown="onWorkspaceTabKeydown($event)"><span class="workspace-stage-action">{{t(item.label)}}</span></button>
-  </div>
-  <div class="workspace-feature-panel" role="tabpanel" id="workspace-feature-panel" :aria-labelledby="'workspace-tab-'+selectedWorkspaceTab.id" tabindex="0">
-   <div class="workspace-feature-copy">
-    <ul class="workspace-feature-list">
-     <li v-for="(feature,i) in selectedWorkspaceTab.features" :key="feature.title" :class="{'is-demo-active':featureDemoStep===i}"><button class="feature-step-action" type="button" @click="selectFeatureDemoStep(i)" :aria-pressed="featureDemoStep===i" :aria-expanded="featureDemoStep===i"><Icon :name="feature.icon"/><span><h4>{{feature.title}}</h4><span class="feature-step-body" :aria-hidden="featureDemoStep!==i"><span><p>{{feature.body}}</p></span></span></span></button></li>
-    </ul>
-   </div>
-   <figure class="workspace-feature-visual">
-    <workspace-feature-demo ref="featureDemoRef" :key="selectedWorkspaceTab.id" :stage="selectedWorkspaceTab.id" @step-change="featureDemoStep=$event"></workspace-feature-demo>
-   </figure>
-  </div>
- </section>
+
 
  <section ref="sceneRoot" class="space-showcase scene-carousel scene-split" id="space-showcase" role="region" aria-roledescription="轮播图" aria-labelledby="industries-title" :data-playing="scenePlaying" @focusin="onSceneFocusIn($event)" @focusout="onSceneFocusOut($event)" @touchstart.passive="onSceneTouchStart($event)" @touchend.passive="onSceneTouchEnd($event)">
   <div class="scene-ambient" aria-hidden="true"><img v-for="(scene,index) in scenes" :key="scene.image" class="scene-ambient-image" :class="{'is-active':activeScene===index}" :src="scene.image" alt="" loading="lazy" decoding="async"><div class="scene-ambient-wash"></div></div>
-  <header class="industry-section-heading wrap"><h2 id="industries-title">{{t('以空间智能 拓展产业可能')}}</h2></header>
+  <header class="industry-section-heading wrap"><h2 id="industries-title">{{t('以空间智能 拓展产业可能')}}</h2><p class="industry-section-subtitle">{{t('连接设计、家居与建材，让空间智能走进行业现场')}}</p></header>
   <div class="space-inner scene-inner wrap">
    <div class="scene-content">
     <div class="space-heading scene-heading"><p class="scene-kicker">{{selectedScene.tag}}</p><h3 id="space-title" class="industry-name">{{selectedScene.name}}</h3><p class="scene-description">{{selectedScene.description}}</p></div>
@@ -164,7 +143,7 @@
     <a :href="'/about/news/'+latestNews[0].slug" @click="navigate('/about/news/'+latestNews[0].slug,$event)">
      <div class="home-news-cover"><img :src="latestNews[0].homeImage" :class="{'is-contain':latestNews[0].imageMode==='contain'}" alt="" loading="lazy" decoding="async"></div>
      <div class="home-news-meta"><span>{{latestNews[0].category}}</span><time :datetime="latestNews[0].date.replaceAll('.','-')">{{latestNews[0].dateType}} {{latestNews[0].date}}</time></div>
-     <h3>{{latestNews[0].title}}</h3><p>{{latestNews[0].summary}}</p>
+     <h3 :title="latestNews[0].title">{{latestNews[0].title}}</h3><p>{{latestNews[0].summary}}</p>
     </a>
    </article>
    <div class="home-news-stories">
@@ -176,36 +155,57 @@
     </article>
    </div>
   </div>
-  <p class="home-news-note">当前内容为资料整理稿，尚不作为正式新闻发布记录。</p>
  </section>
 
 </main>
 
-<main v-else-if="page==='workspace'||page==='api'" id="main" class="product-detail">
+<main v-else-if="page==='workspace'||page==='api'" id="main" class="product-detail product-ui">
 <div class="product-subnav"><div class="wrap product-subnav-inner"><strong>{{page==='workspace'?'毕鲁斯智能体':'API 模型广场'}}</strong><nav aria-label="产品页导航"><a v-for="item in productAnchors" :key="item.id" :href="'#'+item.id">{{item.name}}</a></nav><button class="text-link" @click="openModal(page==='workspace'?'demo':'api-contact')">咨询接入 <Icon name="arrow"/></button></div></div>
  <template v-if="page==='workspace'">
  <section class="workspace-product-hero" id="workspace-overview" aria-labelledby="workspace-overview-title">
- <div class="workspace-product-heading wrap"><p class="workspace-product-eyebrow">BILLUS AI WORKSPACE</p><workspace-hero-title></workspace-hero-title><p class="workspace-product-intro">把需求、参考资料、方案修改与成果文件放进同一个项目工作区。<br>说出目标，连接企业知识，推进你的空间项目。</p><div class="workspace-product-actions"><button type="button" class="button workspace-product-download" @click="requestDownload"><Icon name="download"/><span v-text="locale==='en'?'Download WORKSPACE':'下载 WORKSPACE'"></span></button></div><a class="workspace-product-guide" href="/support/manual/agent/install" @click="navigate('/support/manual/agent/install',$event)">查看使用指南 <Icon name="arrow"/></a></div>
+ <div class="workspace-product-heading wrap"><p class="workspace-product-eyebrow">BILLUS AI WORKSPACE</p><workspace-hero-title></workspace-hero-title><p class="workspace-product-intro">把需求、参考资料、方案修改与成果文件放进同一个项目工作区。<br>说出目标，连接企业知识，推进你的空间项目。</p><div class="workspace-product-actions product-hero-actions"><button type="button" class="button workspace-product-download" @click="requestDownload"><Icon name="download"/><span v-text="locale==='en'?'Download WORKSPACE':'下载 WORKSPACE'"></span></button></div><a class="workspace-product-guide" href="/support/manual/agent/install" @click="navigate('/support/manual/agent/install',$event)">查看使用指南 <Icon name="arrow"/></a></div>
  <div class="workspace-product-demo wrap" id="workspace-capabilities"><workspace-entrance></workspace-entrance><p class="workspace-product-demo-caption">启动与工作台交互示意</p></div>
  </section>
 
   <workspace-task-showcase></workspace-task-showcase>
 
+ <section ref="workspaceFeatureRoot" class="workspace-features wrap workspace-product-features" id="workspace" aria-labelledby="workspace-title" @pointerenter="onWorkspaceFeaturePointerEnter" @pointerleave="onWorkspaceFeaturePointerLeave" @focusin="onWorkspaceFeatureFocusIn" @focusout="onWorkspaceFeatureFocusOut($event)">
+  <header class="workspace-feature-heading">
+   <h2 id="workspace-title" class="workspace-feature-fixed-title product-section-title" :aria-label="t('WORKSPACE 让设计工作更高效')">WORKSPACE {{t('让设计工作')}}<span>{{locale==='en'?' ':''}}{{t('更高效')}}</span></h2>
+   <div class="workspace-feature-subtitles" :data-direction="workspaceTitleDirection" :aria-live="workspaceFeaturePlaying?'off':'polite'" aria-atomic="true">
+    <div v-for="item in workspaceShowcaseTabs" :key="item.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-measure" aria-hidden="true"><p class="workspace-feature-subtitle-title">{{(t(item.title)+' '+t(item.accent)).replace(/[，,]/g,' ')}}</p></div>
+    <transition name="workspace-stage-subtitle" mode="out-in"><div :key="selectedWorkspaceTab.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-current"><h3 id="workspace-stage-title" class="workspace-feature-subtitle-title">{{(t(selectedWorkspaceTab.title)+' '+t(selectedWorkspaceTab.accent)).replace(/[，,]/g,' ')}}</h3></div></transition>
+   </div>
+  </header>
+  <div class="workspace-feature-tabs" role="tablist" aria-label="创意构思、方案深化、成果交付">
+   <button v-for="(item,i) in workspaceShowcaseTabs" :key="item.id" role="tab" :id="'workspace-tab-'+item.id" aria-controls="workspace-feature-panel" :aria-selected="workspaceTabIndex===i" :tabindex="workspaceTabIndex===i?0:-1" @click="selectWorkspaceTab(i)" @keydown="onWorkspaceTabKeydown($event)"><span class="workspace-stage-action">{{t(item.label)}}</span></button>
+  </div>
+  <div class="workspace-feature-panel" role="tabpanel" id="workspace-feature-panel" :aria-labelledby="'workspace-tab-'+selectedWorkspaceTab.id" tabindex="0">
+   <div class="workspace-feature-copy">
+    <ul class="workspace-feature-list">
+     <li v-for="(feature,i) in selectedWorkspaceTab.features" :key="feature.title" :class="{'is-demo-active':featureDemoStep===i}"><button class="feature-step-action" type="button" @click="selectFeatureDemoStep(i)" :aria-pressed="featureDemoStep===i" :aria-expanded="featureDemoStep===i"><Icon :name="feature.icon"/><span><h4>{{feature.title}}</h4><span class="feature-step-body" :aria-hidden="featureDemoStep!==i"><span><p>{{feature.body}}</p></span></span></span></button></li>
+    </ul>
+   </div>
+   <figure class="workspace-feature-visual">
+    <workspace-feature-demo ref="featureDemoRef" :key="selectedWorkspaceTab.id" :stage="selectedWorkspaceTab.id" @step-change="featureDemoStep=$event"></workspace-feature-demo>
+   </figure>
+  </div>
+ </section>
+
   <section class="workspace-data-section workspace-core-section" id="workspace-data" aria-labelledby="workspace-data-title"><div class="wrap">
    <header class="workspace-core-heading"><h2 id="workspace-data-title" class="product-section-title">六大核心能力</h2><p>连接企业资料、空间创作与成果整理，让项目工作持续推进。</p></header>
    <ul class="workspace-core-grid">
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="screen"/></span><h3>项目工作空间</h3><p>围绕同一项目组织需求、参考资料与生成成果，在连续对话中推进方案与修改。</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="file"/></span><h3>企业知识库</h3><p>引用品牌规范、历史方案与业务资料，让项目任务结合企业已有知识开展。</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="grid"/></span><h3>设计资产管理</h3><p>分类管理家具、材质与商品素材，维护品牌、型号及参考价格，辅助方案选配。</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="chat"/></span><h3>空间创作与编辑</h3><p>结合现场图、线稿与多图参考生成空间效果，继续调整局部、材质和家具搭配。</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="calculator"/></span><h3>选品与报价整理</h3><p>结合企业商品库、施工条目和报价规则，辅助整理选品与报价资料，供业务人员复核。</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="download"/></span><h3>多格式成果输出</h3><p>整理设计汇报 PPT、Word 说明、HTML 展示页及空间展示视频，支持方案沟通与交付。</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capResearch"/></span><h3>市场调研</h3><p class="workspace-core-description">梳理行业信息，明确项目方向</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capSpatial"/></span><h3>空间设计</h3><p class="workspace-core-description">生成空间方案，持续优化设计</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capBrand"/></span><h3>品牌视觉</h3><p class="workspace-core-description">结合品牌资料，制作视觉内容</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capProduct"/></span><h3>产品选配</h3><p class="workspace-core-description">引用商品资料，辅助选型搭配</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="calculator"/></span><h3>预算报价</h3><p class="workspace-core-description">结合选品清单，整理预算草稿</p></article></li>
+    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capTeam"/></span><h3>项目协同</h3><p class="workspace-core-description">集中项目资料，衔接成果交付</p></article></li>
    </ul>
   </div></section>
   <section class="workspace-model-section" id="workspace-models" aria-labelledby="workspace-model-title"><div class="wrap"><div class="workspace-model-heading"><h2 id="workspace-model-title" class="product-section-title">按任务选择模型</h2><p>文字、图像与视频模型分组呈现，便于在项目任务中查看和选择</p></div><dl class="workspace-model-list"><div class="workspace-model-row"><dt>文字模型</dt><dd><ul><li>qwen3.8-flash</li><li>qwen3.8-max</li><li>gpt-6.1-sol</li><li>gpt-6.2-astra</li><li>gpt-6.2-sol</li></ul></dd></div><div class="workspace-model-row"><dt>图像模型</dt><dd><ul><li>Billus 057A EDIT</li><li>Billus 060A EDIT</li><li>gemini-3-pro-image-preview</li><li>gpt-image-2.5-sunburst</li><li>gpt-image-2.6-flare</li><li>gpt-image-2.6-sunburst</li></ul></dd></div><div class="workspace-model-row"><dt>视频模型</dt><dd><ul><li>grok-imagine-video-1.5</li></ul></dd></div></dl><p class="workspace-model-note">演示所列模型名称供参考，实际可用范围以客户端当前版本与接入配置为准</p></div></section>
-<section class="detail-section wrap faq-section" id="workspace-faq"><div class="section-heading"><p class="eyebrow">GOOD TO KNOW</p><h2>开始之前，先了解这些</h2></div><div class="faq-list"><details v-for="item in workspaceFaq" :key="item.q"><summary>{{item.q}}<span>+</span></summary><p>{{item.a}}</p></details></div></section>
-    <section class="detail-section wrap workspace-install-section" id="workspace-install"><div class="section-heading"><h2>下载与安装</h2><a class="workspace-install-guide" href="/support/manual/agent/install" @click="navigate('/support/manual/agent/install',$event)">使用指南 <Icon name="arrow"/></a></div><ol class="detail-flow api-flow"><li v-for="(step,i) in workspaceInstallSteps" :key="step.title"><span>0{{i+1}}</span><h3 class="workspace-install-step-title"><span>{{step.title}}</span><a v-if="step.href" class="workspace-install-step-link" :href="step.href" target="_blank" rel="noopener noreferrer" aria-label="前往密钥页面（在新标签页中打开）" title="前往密钥页面（在新标签页中打开）"><Icon name="arrowUpRight"/></a></h3><p>{{step.body}}</p></li></ol></section>
-  <section class="closing-section"><div class="wrap closing-inner"><div><h2>立即下载，开始你的空间项目</h2></div><button type="button" class="button button-green" aria-haspopup="dialog" @click="requestDownload">立即下载 <Icon name="download"/></button></div></section>
+<section class="detail-section wrap faq-section" id="workspace-faq"><div class="section-heading"><p class="eyebrow">GOOD TO KNOW</p><h2 class="product-section-title">开始之前，先了解这些</h2></div><div class="faq-list"><details v-for="item in workspaceFaq" :key="item.q"><summary>{{item.q}}<span>+</span></summary><p>{{item.a}}</p></details></div></section>
+    <section class="detail-section wrap workspace-install-section" id="workspace-install"><div class="section-heading"><h2 class="product-section-title">下载与安装</h2><a class="workspace-install-guide" href="/support/manual/agent/install" @click="navigate('/support/manual/agent/install',$event)">使用指南 <Icon name="arrow"/></a></div><ol class="detail-flow api-flow"><li v-for="(step,i) in workspaceInstallSteps" :key="step.title"><span>0{{i+1}}</span><h3 class="workspace-install-step-title"><span>{{step.title}}</span><a v-if="step.href" class="workspace-install-step-link" :href="step.href" target="_blank" rel="noopener noreferrer" aria-label="前往密钥页面（在新标签页中打开）" title="前往密钥页面（在新标签页中打开）"><Icon name="arrowUpRight"/></a></h3><p>{{step.body}}</p></li></ol></section>
  </template>
  <template v-else>
   <api-square-page @navigate="navigate" @visit-api="visitApi" @contact="openModal('qr-support')"></api-square-page>
@@ -213,12 +213,14 @@
 </main>
 <enterprise-workspace-page v-else-if="page==='enterprise'" @navigate="navigate" @download="requestDownload" @contact="openModal('qr-support')"></enterprise-workspace-page>
 <OpenModelsPage v-else-if="page==='openModels'||page==='modelDownloads'" :view="page==='openModels'?'overview':'downloads'" @navigate="navigate" @model-link="openModelLink"/>
-<SupportPage v-else-if="['manual','usage','policy','updates'].includes(page)" :doc-key="supportDocKey" @navigate="navigate" @download="requestDownload" @patch="requestPatch" @contact="openModal('qr-support')"/>
+<SupportPage v-else-if="['manual','usage','policy'].includes(page)" :doc-key="supportDocKey" @navigate="navigate" @download="requestDownload" @patch="requestPatch" @contact="openModal('qr-support')"/>
 <company-page v-else-if="page==='about'" @navigate="navigate"></company-page>
 <TeamPage v-else-if="page==='team'" @navigate="navigate"/>
 <NewsPage v-else-if="page==='news'" :slug="newsSlug" @navigate="navigate"/>
 <ContentPage v-else :page-key="page" @navigate="navigate" @download="requestDownload" @visit-api="visitApi" @contact="openModal('qr-support')"/>
-<div class="site-ending" :class="{'home-ending':page==='home'}" :id="page==='home'?'about':undefined">
+<div class="site-ending" :class="{'home-ending':page==='home','workspace-ending':page==='workspace','api-ending':page==='api'}" :id="page==='home'?'about':undefined">
+ <section v-if="page==='workspace'" class="closing-section"><div class="wrap closing-inner"><div><h2 class="product-section-title">立即下载，开始你的空间项目</h2></div><button type="button" class="button button-green" aria-haspopup="dialog" @click="requestDownload">立即下载 <Icon name="download"/></button></div></section>
+ <section v-if="page==='api'" class="api2-final"><div class="wrap"><h2 class="product-section-title">{{t('简化模型接入')}} {{t('专注开发与设计')}}</h2><p>{{t('按需选择模型与接入方案')}}</p><button class="button button-green" @click="visitApi">{{t('访问模型广场')}}<Icon name="arrow"/></button></div></section>
  <section v-if="page==='home'" ref="closingBrandRoot" class="about-section about-invitation home-brand-invitation" :data-brand-phase="closingBrandPhase" aria-labelledby="about-title" @pointerdown="finishClosingBrandEntrance" @focusin="finishClosingBrandEntrance"><div class="wrap about-invitation-inner">
   <h2 id="about-title" :aria-label="t('Billus AI 把未来，做成生活。')"><span class="home-closing-wordmark" aria-hidden="true">Billus AI</span> <span class="home-closing-brandline" aria-hidden="true"><span class="home-closing-measure">{{t('把未来，做成生活。')}}</span><span class="home-closing-typed home-closing-typing-active">{{closingBrandTyped}}</span></span></h2>
   <p class="home-brand-positioning home-brand-detail">美好生活产业的智能缔造者</p>
@@ -263,7 +265,6 @@
    <button class="button button-outline access-primary" @click="closeModal">返回模型档案</button>
   </template>
  <template v-else-if="activeModal==='qr-support'||activeModal==='qr-experience'"><p class="eyebrow">CONNECT WITH BILLUS AI</p><h2 id="site-dialog-title">{{activeModal==='qr-support'?'小客服助手':'扫码体验'}}</h2><p>使用微信扫描二维码，查看对应入口。</p><img class="expanded-qr" :src="activeModal==='qr-support'?'/billus-ai-website-preview/assets/support-qr.png':'/billus-ai-website-preview/assets/experience-qr.png'" :alt="activeModal==='qr-support'?'小客服助手二维码':'扫码体验二维码'"><p class="small-copy">官方客服账号：billus2025</p></template>
- <template v-else-if="activeModal==='updates'"><p class="eyebrow">UPDATES & CHANGELOG</p><h2 id="site-dialog-title">更新日志</h2><p>查看已经公开的产品资料与本次官网预览调整。</p><div class="update-log-list"><article><div><time datetime="2026-11-18">2026.11.18</time><span>官网预览</span></div><h3>导航、字体与首页布局更新</h3><p>统一 OPPO Sans 字体，明确智能体下载与模型广场在线访问，整理服务支持入口和首页展示节奏。</p></article><article><div><time datetime="2026-11-17">2026.11.17</time><span>产品资料</span></div><h3>主推产品使用方式说明</h3><p>毕鲁斯智能体为电脑下载安装使用的软件；API 模型广场为浏览器线上访问的网站。</p></article></div><p class="small-copy update-log-note">软件版本更新将按正式发布记录补充。</p></template>
  <template v-else-if="activeModal==='guide'"><p class="eyebrow">PRODUCT GUIDE</p><h2 id="site-dialog-title">从一项明确的任务开始</h2><ol class="guide-list"><li>整理项目需求和空间参考资料。</li><li>创建项目，调用企业设计资产。</li><li>通过连续对话调整方案。</li><li>核对清单与成果，再推进交付。</li></ol><button class="button button-dark" @click="closeModal">继续浏览</button></template>
  <template v-else><p class="eyebrow">BILLUS AI</p><h2 id="site-dialog-title">了解适合你的产品</h2><p>智能体是电脑客户端，API 模型广场是线上网站。</p><button class="button button-dark" @click="requestDownload">下载智能体</button><button class="button button-outline" @click="visitApi">访问模型广场</button></template>
 </dialog>

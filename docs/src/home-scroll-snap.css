@@ -59,3 +59,65 @@ html.home-scroll-snap{
 @media(prefers-reduced-motion:reduce){
  html.home-scroll-snap{scroll-snap-type:none;scroll-behavior:auto}
 }
+
+/* Product routes share the same screen snapping, including their final footer. */
+html.product-scroll-snap{
+ --product-header-height:82px;
+ scroll-snap-type:y mandatory;
+ scroll-padding-top:var(--product-header-height);
+}
+html.product-scroll-snap .site #main.product-detail>section,
+html.product-scroll-snap .site #main.product-detail>.api-square-page>section,
+html.product-scroll-snap .site>.site-ending{
+ min-height:calc(100svh - var(--product-header-height));
+ align-content:center;
+ scroll-snap-align:start;
+ scroll-snap-stop:always;
+ scroll-margin-block:0;
+ opacity:1;
+ filter:none;
+ transform:none;
+ transition:none;
+ animation:none;
+}
+html.product-scroll-snap .site>.site-ending{
+ display:flex;
+ flex-direction:column;
+}
+html.product-scroll-snap .site-ending>.full-footer{
+ flex:0 0 auto;
+ align-content:normal;
+}
+/* Give spare screen height to the white action area, keeping the shared footer size. */
+.site .workspace-ending>.closing-section,
+.site .api-ending>.api2-final{
+ flex:1 0 auto;
+ display:flex;
+ align-items:center;
+ min-height:0;
+ scroll-snap-align:none;
+}
+.site .api-ending>.api2-final{padding-block:clamp(24px,4svh,36px)}
+.site .api-ending>.api2-final>.wrap{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+}
+.site .workspace-ending h2.product-section-title,
+.site .api-ending h2.product-section-title{
+ margin:0 0 16px;
+ font-size:36px;
+ line-height:48px;
+ font-weight:700;
+ letter-spacing:0;
+ text-wrap:balance;
+}
+@media(max-width:800px){
+ html.product-scroll-snap{--product-header-height:68px}
+ .site .workspace-ending h2.product-section-title,
+ .site .api-ending h2.product-section-title{font-size:28px;line-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ html.product-scroll-snap{scroll-snap-type:none;scroll-behavior:auto}
+}

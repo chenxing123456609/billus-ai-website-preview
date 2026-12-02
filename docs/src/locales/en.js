@@ -7,15 +7,29 @@ import {featureDemoEnglish} from '../workspace-feature-demo-content.js';
 import {homeWorkflowEnglish} from '../home-workflow-content.js';
 import {homeAdvantagesEnglish} from '../home-advantages-content.js';
 import {homeIndustryEnglish} from '../home-industry-content.js';
+import {companyNewsEnglish} from '../company-news-content.js';
+import {openModelsEnglish} from '../open-models-content.js';
 
 export const english = {
+  '梳理行业信息，明确项目方向': 'Organize industry insights to define the project direction.',
+  '生成空间方案，持续优化设计': 'Generate spatial proposals and refine the design.',
+  '结合品牌资料，制作视觉内容': 'Create visual content using brand references.',
+  '引用商品资料，辅助选型搭配': 'Use product information to support selection and styling.',
+  '结合选品清单，整理预算草稿': 'Prepare budget drafts from product selections.',
+  '集中项目资料，衔接成果交付': 'Keep project information together and prepare deliverables.',
+  ...openModelsEnglish,
+  '把需求、参考资料、方案修改与成果文件放进同一个项目工作区。': 'Bring briefs, reference materials, design revisions and deliverables into one project workspace.',
+  '说出目标，连接企业知识，推进你的空间项目。': 'Describe your goal, connect company knowledge and move your spatial project forward.',
+  '启动与工作台交互示意': 'Launch and workspace interaction demo',
+  ...companyNewsEnglish,
   ...enterpriseEnglish,
   ...featureDemoEnglish,
   ...workspaceShowcaseEnglish,
   ...homeAdvantagesEnglish,
   "以空间智能 拓展产业可能": "Spatial intelligence New possibilities for industry",
+  "连接设计、家居与建材，让空间智能走进行业现场": "Connecting design, furnishings and building materials to bring spatial intelligence into everyday industry practice",
   "了解模型能力": "Explore model capabilities",
-  "从需求与参考资料开始，了解空间方案、连续修改、选品报价与成果整理的工作流程。": "See how a project moves from requirements and references to spatial concepts, revisions, selections, estimates and deliverables.",
+  "从需求输入到成果交付，直观看见空间项目的工作流程。": "See a spatial project move from the initial brief to final deliverables.",
   "使用指南": "Guide",
   "下载 WORKSPACE": "Get WORKSPACE",
   "立即下载": "Download now",
@@ -82,6 +96,8 @@ export const english = {
   "界面示意": "Illustrative interface",
   "· 具体功能以当前版本为准": "· Features depend on the current version",
   "携手同行，共创更多可能": "Moving forward together. Creating new possibilities.",
+  "携手同行 共创更多可能": "Moving forward together Creating new possibilities",
+  '连接设计、家居与产业伙伴，探索空间智能的应用场景': 'Connecting design, furnishings and industry partners to explore practical uses of spatial intelligence',
   "合作品牌": "Brand logos",
   "企业与机构标识": "Company and organization logos",
   "标识页": "Logo page",
@@ -203,6 +219,11 @@ export const english = {
   "使用当前正式提供的安装包。已安装客户端需要更新时，先核对版本，再选择对应补丁包。": "Use the current official installer. To update an existing client, check its version before choosing the matching patch.",
   "使用微信扫描二维码，查看对应入口。": "Scan with WeChat to open the corresponding channel.",
   "使用政策": "Usage Policy",
+  "Billus API使用政策": "Billus API Usage Policy",
+  "API适用范围与使用规范": "API scope and acceptable use",
+  "阅读 Billus API使用政策": "Read the Billus API usage policy",
+  "暂停工作台演示": "Pause workspace demo",
+  "继续工作台演示": "Resume workspace demo",
   "使用政策 · Billus AI": "Usage Policy · Billus AI",
   "使用规则": "Usage information",
   "使用规则与支持": "Usage information and support",
@@ -399,6 +420,8 @@ export const english = {
   "智能体是电脑客户端，API 模型广场是线上网站。": "Billus Agent is a desktop app; API Model Square is a website.",
   "智能体的基础使用教程": "Billus Agent basics",
   "智能体的安装配置教程": "Billus Agent installation and setup",
+  "WORKSPACE 的基础使用教程": "WORKSPACE basics",
+  "WORKSPACE 的安装配置教程": "WORKSPACE installation and setup",
   "智能体驱动的供应链采购平台": "An agent-driven supply-chain procurement platform",
   "更多账号搜索 毕鲁斯AI": "Find more accounts: Billus AI",
   "更新前保存项目资料；补丁版本与安装方式以对应说明为准。": "Save your project files before updating. Follow the matching patch's version and installation notes.",
@@ -1040,3 +1063,6 @@ Object.assign(english, {
 });
 
 Object.assign(english,{"六大核心能力": "Six core capabilities", "连接企业资料、空间创作与成果整理，让项目工作持续推进。": "Connect company knowledge, spatial creation and deliverables to keep projects moving.", "项目工作空间": "Project workspace", "围绕同一项目组织需求、参考资料与生成成果，在连续对话中推进方案与修改。": "Keep briefs, references and outputs together, and refine proposals through ongoing conversation.", "企业知识库": "Company knowledge", "引用品牌规范、历史方案与业务资料，让项目任务结合企业已有知识开展。": "Reference brand guidelines, previous proposals and business information in project tasks.", "设计资产管理": "Design asset management", "分类管理家具、材质与商品素材，维护品牌、型号及参考价格，辅助方案选配。": "Organize furniture, materials and product references to support project selections.", "空间创作与编辑": "Spatial creation and editing", "结合现场图、线稿与多图参考生成空间效果，继续调整局部、材质和家具搭配。": "Create spatial visuals from photos, line drawings and references, then refine details and materials.", "选品与报价整理": "Selections and estimates", "结合企业商品库、施工条目和报价规则，辅助整理选品与报价资料，供业务人员复核。": "Use company product data and pricing rules to prepare selections and estimates for review.", "多格式成果输出": "Multi-format outputs", "整理设计汇报 PPT、Word 说明、HTML 展示页及空间展示视频，支持方案沟通与交付。": "Prepare presentations, design documents, HTML showcases and spatial videos for project communication."});
+
+// User-supplied WORKSPACE core capability labels, 2026-11-30.
+Object.assign(english,{"市场调研":"Market research","空间设计":"Spatial design","品牌视觉":"Brand identity","产品选配":"Product selection","预算报价":"Budget estimate","项目协同":"Project collaboration"});

@@ -1,4 +1,5 @@
 import {applySupportTutorials} from './support-tutorial-content.js';
+import {usagePolicy} from './usage-policy-content.js';
 export const supportContent = {
   "overview": {
     "path": "/support/manual",
@@ -41,27 +42,14 @@ export const supportContent = {
   },
   "agent-install": {
     "path": "/support/manual/agent/install",
-    "title": "智能体的安装配置教程",
+    "title": "WORKSPACE 的安装配置教程",
     "group": "智能体",
     "lead": "依据现有使用说明与基础教程，按账号准备、客户端下载、服务配置和首次测试的顺序操作。",
     "sections": [
       {
-        "id": "before-install",
-        "title": "安装前准备",
-        "body": "先确认账号权限与系统要求，从正式渠道获取与当前版本匹配的安装包，并备份已有项目资料。",
-        "bullets": [
-          "核对客户端版本和系统要求，准备有权使用的账号。",
-          "提前区分程序安装位置与项目文件、生成结果的保存位置。"
-        ]
-      },
-      {
         "id": "installation",
         "title": "安装与配置",
-        "body": "登录正式提供的入口下载 Billus AI WORKSPACE 客户端，按安装器提示完成安装，再打开软件核对版本。",
-        "bullets": [
-          "仅使用来源可核对的安装包；遇到系统安全提醒时，先核验发布者和文件来源。",
-          "演示所用安装器不支持修改程序目录；项目数据位置另行管理，具体以所用版本界面为准。"
-        ]
+        "body": "登录正式提供的入口下载 Billus AI WORKSPACE 客户端，按安装器提示完成安装，再打开软件核对版本。"
       },
       {
         "id": "service-setup",
@@ -103,14 +91,14 @@ export const supportContent = {
         "links": [
           {"title":"查看智能体基础使用教程","detail":"按项目组织资料、修改图像并复核成果","href":"/support/manual/agent/basics"},
           {"title":"查看 Codex 安装配置教程","detail":"独立工具的安装、认证与最小测试","href":"/support/manual/codex"},
-          {"title":"查看产品功能视频","detail":"约两分钟的智能体功能演示","href":"/#workspace-capabilities"}
+          {"title":"查看产品功能视频","detail":"约两分钟的智能体功能演示","href":"/home#workspace-introduction"}
         ]
       }
     ]
   },
   "agent-basics": {
     "path": "/support/manual/agent/basics",
-    "title": "智能体的基础使用教程",
+    "title": "WORKSPACE 的基础使用教程",
     "group": "智能体",
     "lead": "围绕同一项目连续推进工作，让需求、企业资料与生成结果保持在一起。",
     "sections": [
@@ -254,76 +242,6 @@ export const supportContent = {
       }
     ]
   },
-  "policy": {
-    "path": "/support/usage-policy",
-    "title": "使用政策",
-    "group": "使用规则",
-    "lead": "说明毕鲁斯智能体与 API 模型广场的开通、资料使用、计费及服务支持事项。具体费用、数据处理和售后安排，以开通前确认的服务说明或合同为准。",
-    "sections": [
-      {
-        "id": "scope",
-        "title": "适用产品与服务范围",
-        "body": "本页围绕毕鲁斯智能体和 API 模型广场说明使用事项。智能体是电脑客户端，模型广场是线上网站。实际版本、可用功能、模型及企业定制范围，在开通前按当前说明确认。"
-      },
-      {
-        "id": "activation",
-        "title": "开通前确认",
-        "body": "先核对所需服务、使用权限、计费单位、费用、有效期及支持范围。涉及企业部署、系统对接或专属开发时，应明确交付内容与验收方式后再开展合作。"
-      },
-      {
-        "id": "account",
-        "title": "账户与访问凭证",
-        "body": "按照对应服务要求管理账户和访问权限，妥善保存凭证。请勿在公开仓库、截图或外发材料中暴露密钥；发现异常访问时，及时通过官方渠道联系处理。"
-      },
-      {
-        "id": "data",
-        "title": "资料权限与数据处理",
-        "body": "提交文件前确认必要的使用权限，减少无关个人信息和企业敏感资料。接入前明确数据处理、保存与删除要求，阅读适用的隐私说明，并按企业内部数据规则操作。"
-      },
-      {
-        "id": "fees",
-        "title": "计费与企业开票",
-        "body": "付款前确认所购服务、计费单位、额度、有效期与结算方式。企业开票的主体、票种、抬头及条件在合作前说明；不同产品的账号与权益是否互通需分别确认。"
-      },
-      {
-        "id": "models",
-        "title": "第三方模型与专业结果",
-        "body": "相关第三方模型服务的来源、使用权限、适配方式和限制，应在接入前确认。毕鲁斯自研图像模型与代码模型相关服务分别介绍；生成的设计、工程、报价和采购建议均需相应人员复核。"
-      },
-      {
-        "id": "support",
-        "title": "服务支持与问题处理",
-        "body": "反馈问题时提供发生时间、所用产品及版本、必要的错误信息与复现步骤，并移除密钥和敏感资料。支持方式、处理范围与服务中断安排按双方确认的服务条件执行。"
-      },
-      {
-        "id": "aftercare",
-        "title": "续费与售后事项",
-        "body": "续费、变更、退款和后续服务条件应在购买前说明并确认。有售后需求时，通过官方渠道提交必要的订单与问题资料，经核查后按适用规则和有效约定处理。"
-      }
-    ]
-  },
-  "updates": {
-    "path": "/support/updates",
-    "title": "更新日志",
-    "group": "产品记录",
-    "lead": "集中记录已公开的产品资料和官网内容更新，方便查阅当前使用说明与页面变化。",
-    "sections": [
-      {
-        "id": "website-20261118",
-        "title": "2026年11月18日 官网内容更新",
-        "body": "明确智能体电脑下载与模型广场线上访问入口；整理功能手册、使用政策和更新日志；补充公司、团队与新闻内容，并支持中英文与深浅模式切换。本条记录官网内容调整，不代表客户端软件版本发布。"
-      },
-      {
-        "id": "forms-20261117",
-        "title": "2026年11月17日 主推产品使用方式说明",
-        "body": "毕鲁斯智能体为下载安装到电脑使用的桌面软件；API 模型广场为通过浏览器访问的线上网站。两类入口分别承接下载与访问动作。"
-      },
-      {
-        "id": "recording",
-        "title": "产品版本记录方式",
-        "body": "正式客户端与补丁更新应分别列明产品、版本、日期、适配范围和变化说明。当前尚未取得可公开的完整发布记录，不用官网改版日期替代软件发布日期。"
-      }
-    ]
-  }
+  "policy": usagePolicy
 };
 applySupportTutorials(supportContent);

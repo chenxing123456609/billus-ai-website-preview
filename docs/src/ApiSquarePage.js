@@ -26,16 +26,16 @@ export default{
  },
  template:`
  <div class="api-square-page">
-  <section ref="heroRoot" class="api2-hero" id="api-overview" aria-labelledby="api2-title" :data-intro-state="introPhase" @pointerdown="finishHeroEntrance" @focusin="finishHeroEntrance">
+  <section class="api2-introduction" id="api-overview" aria-labelledby="api2-title">
+  <div ref="heroRoot" class="api2-hero" :data-intro-state="introPhase" @pointerdown="finishHeroEntrance" @focusin="finishHeroEntrance">
    <div v-if="introPhase==='running'" class="api-code-lane" aria-hidden="true"><div class="api-code-flyer"><img src="/billus-ai-website-preview/assets/api-code-green.svg" alt="" width="320" height="192" decoding="async"></div></div>
    <div class="wrap">
     <p class="api2-kicker">BILLUS AI MODEL SQUARE</p>
-    <p class="api2-audience">{{t('开发者与设计师')}}<span>/</span>{{t('服务接入')}}<span>/</span>{{t('长期合作')}}</p>
     <h1 id="api2-title">{{t('对接模型服务，')}}<strong>{{t('从需求开始。')}}</strong></h1>
     <p class="api2-hero-lead">{{t('面向开发者与设计师，围绕开发与设计中的模型使用需求，提供服务接入、使用支持与合作沟通。')}}</p>
-    <div class="api2-hero-actions"><button class="button button-green" @click="visitApi"><ApiIcon name="code"/>{{t('访问模型广场')}}</button><a class="button button-outline" href="#api-benefits">{{t('咨询了解更多')}}<ApiIcon name="arrow"/></a></div>
+    <div class="api2-hero-actions product-hero-actions"><button class="button button-green" @click="visitApi"><ApiIcon name="code"/>{{t('访问模型广场')}}</button><a class="button button-outline" href="#api-benefits">{{t('咨询了解更多')}}<ApiIcon name="arrow"/></a></div>
    </div>
-  </section>
+  </div>
 
   <section class="api2-feature-section wrap" id="api-benefits" aria-labelledby="api2-benefits-title">
    <h2 id="api2-benefits-title" class="sr-only">{{t('我们的三个优势')}}</h2>
@@ -51,10 +51,11 @@ export default{
    </div>
    <p class="home-api-note">{{t('接入方式、服务支持范围、计价基准与开票条件，以双方确认的服务说明为准。')}}</p>
   </section>
+  </section>
 
   <section class="home-model-section" id="api-model-catalog" aria-labelledby="api-model-title">
    <div class="wrap">
-    <header class="home-model-heading"><h2 id="api-model-title">{{t('接入你需要的模型')}}</h2><button class="text-link home-model-more" type="button" @click="visitApi">{{t('查看更多')}}<ApiIcon name="arrow"/></button><p>{{t('从 Claude、Gemini 到 GPT，按任务选择模型，沟通接入与使用方式。')}}</p></header>
+    <header class="home-model-heading"><h2 id="api-model-title" class="product-section-title">{{t('接入你需要的模型')}}</h2><button class="text-link home-model-more" type="button" @click="visitApi">{{t('查看更多')}}<ApiIcon name="arrow"/></button><p>{{t('从 Claude、Gemini 到 GPT，按任务选择模型，沟通接入与使用方式。')}}</p></header>
     <ul class="home-model-grid" :aria-label="t('模型服务目录')">
      <li v-for="model in homeApiModels" :key="model.name">
       <button class="home-model-entry" type="button" :aria-label="t('咨询模型接入')+' '+model.name" @click="contact">
@@ -71,7 +72,7 @@ export default{
   <shared-balance @recharge="visitApi"></shared-balance>
 
   <section class="api2-section api2-access-section" id="api-access" aria-labelledby="api2-access-title"><div class="wrap">
-   <header class="api2-section-heading" id="api-guide"><div><p class="api2-kicker">FOR DEVELOPERS &amp; DESIGNERS</p><h2 id="api2-access-title">{{t('开发者与设计师')}}<span>{{t('从需求确认，到第一次接入验证。')}}</span></h2></div></header>
+   <header class="api2-section-heading" id="api-guide"><div><p class="api2-kicker">FOR DEVELOPERS &amp; DESIGNERS</p><h2 id="api2-access-title" class="product-section-title">{{t('开发者与设计师')}}<span>{{t('从需求确认，到第一次接入验证。')}}</span></h2></div></header>
    <ol class="api2-step-grid"><li v-for="(item,i) in apiPersonalSteps" :key="item.kind">
     <span class="api2-step-number" aria-hidden="true">0{{i+1}}</span><h3>{{t(item.title)}}</h3><p>{{t(item.body)}}</p>
     <div class="api2-step-visual">
@@ -84,12 +85,11 @@ export default{
   </div></section>
 
   <section class="api2-section wrap" id="api-enterprise" aria-labelledby="api2-enterprise-title">
-   <header class="api2-section-heading"><div><p class="api2-kicker">FOR ENTERPRISES</p><h2 id="api2-enterprise-title">{{t('企业客户')}}<span>{{t('围绕团队需求，沟通长期合作。')}}</span></h2></div></header>
+   <header class="api2-section-heading"><div><p class="api2-kicker">FOR ENTERPRISES</p><h2 id="api2-enterprise-title" class="product-section-title">{{t('企业客户')}}<span>{{t('围绕团队需求，沟通长期合作。')}}</span></h2></div></header>
    <div class="api2-enterprise-grid"><article><span class="api2-step-number" aria-hidden="true">01</span><h3>{{t('一对一沟通接入方案')}}</h3><p>{{t('说明团队场景、使用规模与系统要求，一起确认服务和接入方式。')}}</p><button class="api2-enterprise-qr" @click="contact" :aria-label="t('放大小客服助手二维码')"><img src="/billus-ai-website-preview/assets/support-qr.png" :alt="t('小客服助手二维码')" width="96" height="96" loading="lazy"></button><button class="button button-dark" @click="contact">{{t('联系接入顾问')}}<ApiIcon name="arrow"/></button></article>
    <article><span class="api2-step-number" aria-hidden="true">02</span><h3>{{t('团队采购与服务安排')}}</h3><p>{{t('结合用量、周期、权限与开票需求，确认具体合作条件。')}}</p><div class="api2-enterprise-terms"><span>{{t('用量')}}</span><span>{{t('周期')}}</span><span>{{t('条款')}}</span></div><button class="button button-dark" @click="contact">{{t('沟通长期合作')}}<ApiIcon name="arrow"/></button></article></div>
   </section>
 
   <section class="api2-section api2-faq-section" id="api-faq"><div class="wrap api2-faq-layout"><header><h2 class="product-section-title">{{t('接入与合作常见问题')}}</h2><p>{{t('开始之前，先了解清楚。')}}</p></header><div class="api2-faq-list"><details v-for="item in apiFaq" :key="item.q"><summary>{{t(item.q)}}<span aria-hidden="true">+</span></summary><p>{{t(item.a)}}</p></details></div></div></section>
-  <section class="api2-final"><div class="wrap"><h2>{{t('让模型服务更容易接入，')}}<br>{{t('让你把精力留给开发与设计')}}</h2><p>{{t('从实际需求出发，一起确认适合的接入方式与合作安排')}}</p><button class="button button-green" @click="visitApi">{{t('访问模型广场')}}<ApiIcon name="arrow"/></button></div></section>
  </div>`
 };

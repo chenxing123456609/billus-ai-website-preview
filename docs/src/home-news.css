@@ -14,6 +14,7 @@
 .home-news-meta>span{color:var(--brand);font-weight:550}
 .home-news-meta time{font-variant-numeric:tabular-nums}
 .home-news-featured h3{font-size:25px;line-height:1.45;font-weight:600;letter-spacing:-.025em;margin-top:10px;transition:color .18s ease-out}
+.site .home-news-featured h3{display:block;max-width:100%;white-space:nowrap;text-wrap:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-news-featured p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .home-news-stories{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .home-news-story{border-bottom:1px solid var(--line)}

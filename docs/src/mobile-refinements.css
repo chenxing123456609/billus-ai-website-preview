@@ -1,5 +1,285 @@
 /* Mobile-only repairs. Keep desktop composition and all approved copy intact. */
 @media (max-width: 800px) {
+  /* A continuous full-height navigation surface below the existing 68px header. */
+  html:has(.site-header .primary-nav.open),
+  body:has(.site-header .primary-nav.open) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .site .site-header:has(.primary-nav.open) {
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .site .site-header .primary-nav.open {
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 2;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none;
+  }
+  .site .site-header .primary-nav.open > * { flex-shrink: 0; }
+  .site .site-header .primary-nav.open > .nav-home,
+  .site .site-header .primary-nav .nav-dropdown > summary {
+    min-height: 56px;
+    padding-block: 12px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+  .site .site-header .primary-nav .dropdown-panel {
+    position: static;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 4px 16px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none;
+  }
+  .site .site-header .primary-nav .dropdown-panel a {
+    padding: 12px 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .site .site-header .primary-nav .dropdown-panel a strong {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .site .site-header .primary-nav .dropdown-panel a small {
+    font-size: 14px;
+    line-height: 22px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Fit the homepage introduction and workbench together on typical phones. */
+  .site .home-page > #home-overview.workspace-launch.workspace-split-hero {
+    min-height: 100svh;
+    padding-top: calc(var(--home-header-height, 68px) + clamp(4px, 1svh, 10px));
+    padding-bottom: 52px;
+    align-items: flex-start;
+  }
+  .site #home-overview .workspace-launch-copy {
+    padding-bottom: clamp(10px, 1.5svh, 14px);
+  }
+  .site #home-overview .workspace-step-rail { margin-bottom: 0; }
+  .site #home-overview .workspace-launch-kicker {
+    font-size: clamp(10px, min(2.85vw, 1.6svh), 12px);
+    line-height: 1.5;
+    margin-bottom: clamp(4px, .7svh, 8px);
+  }
+  .site #home-overview h1 {
+    font-size: clamp(30px, min(10vw, 5svh), 42px);
+    line-height: 1.12;
+  }
+  .site #home-overview h1 .workspace-step-title {
+    font-size: clamp(20px, min(5.8vw, 3.25svh), 26px);
+    line-height: 1.2;
+    min-height: 1.2em;
+    margin-top: clamp(4px, .75svh, 8px);
+  }
+  .site #home-overview .workspace-intro-viewport {
+    margin-top: clamp(8px, 1.2svh, 12px);
+  }
+  .site #home-overview .workspace-launch-description {
+    font-size: clamp(13px, min(3.6vw, 1.8svh), 15px);
+    line-height: 1.6;
+    text-wrap: wrap;
+  }
+  .site #home-overview .workspace-launch-actions {
+    margin-top: clamp(10px, 1.6svh, 16px);
+    gap: 10px;
+  }
+  .site #home-overview .workspace-launch-actions .button {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 22px;
+    gap: 8px;
+  }
+  .site #home-overview .workspace-launch-actions .button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Center the complete introduction group in the viewport below navigation. */
+  .site .home-page > #workspace-introduction.home-video-section {
+    min-height: calc(100svh - var(--home-header-height, 68px));
+    align-items: center;
+    justify-content: center;
+    padding-block: 48px;
+  }
+
+  /* The mobile workbench reads top-to-bottom: dialogue, large view, thumbnails. */
+  .site #home-overview .workspace-demo {
+    margin-top: 12px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .site #home-overview .workspace-demo-chrome {
+    flex: 0 0 28px;
+    height: 28px;
+    padding-inline: 12px;
+  }
+  .site #home-overview .workspace-demo-body {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .site #home-overview .workspace-demo-sidebar { display: none; }
+  .site #home-overview .workspace-demo-chat {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 0;
+    padding: 12px 14px;
+    border: 0;
+    background: #fbfdfb;
+  }
+  .site #home-overview .workspace-demo-chat > :is(.workspace-demo-chat-tag, .workspace-demo-plan, .workspace-demo-file-card, .workspace-demo-input) { display: none; }
+  .site #home-overview .workspace-demo-prompt {
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: var(--home-demo-message-size);
+    line-height: 1.65;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .site #home-overview .workspace-demo-response {
+    display: block;
+    font-size: var(--home-demo-message-size);
+    line-height: 1.65;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .site #home-overview .workspace-demo-stage { flex: none; }
+  .site #home-overview .workspace-demo-stage-heading {
+    height: auto;
+    min-height: 30px;
+    padding: 5px 14px;
+  }
+  .site #home-overview .workspace-demo-image-stage {
+    flex: none;
+    width: 100%;
+    height: clamp(140px, 22svh, 240px);
+    min-height: 0;
+    aspect-ratio: auto;
+    container-type: size;
+  }
+  .site #home-overview .workspace-demo-image-stage > .infinite-demo {
+    inset: 0 auto 0 50%;
+    width: min(100cqw, 133.333cqh);
+    height: 100%;
+    transform: translateX(-50%);
+  }
+  .site #home-overview .workspace-demo-controls {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 60px;
+    padding: 6px 8px;
+  }
+  .site #home-overview .workspace-demo-thumbs {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 10px;
+    min-width: 0;
+    padding: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+  }
+  .site #home-overview .workspace-demo-thumbs button {
+    flex: 0 0 56px;
+    width: 56px;
+    min-width: 56px;
+    height: 48px;
+    min-height: 48px;
+    padding: 2px;
+    border-radius: 7px;
+  }
+  .site #home-overview .workspace-demo-thumbs img {
+    width: 100%;
+    height: 40px;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 700px) {
+  .site .home-page > #home-overview.workspace-launch.workspace-split-hero {
+    padding-top: calc(var(--home-header-height, 68px) + 4px);
+  }
+  .site #home-overview .workspace-launch-copy { padding-bottom: 8px; }
+  .site #home-overview .workspace-demo { margin-top: 8px; }
+  .site #home-overview .workspace-launch-kicker {
+    font-size: 10px;
+    line-height: 15px;
+    margin-bottom: 4px;
+  }
+  .site #home-overview h1 {
+    font-size: clamp(28px, min(9vw, 4.5svh), 34px);
+  }
+  .site #home-overview h1 .workspace-step-title {
+    font-size: 20px;
+    margin-top: 4px;
+  }
+  .site #home-overview .workspace-intro-viewport { margin-top: 6px; }
+  .site #home-overview .workspace-launch-actions { margin-top: 8px; }
+  .site #home-overview .workspace-demo-chat { gap: 8px; padding: 9px 14px; }
+  .site #home-overview .workspace-demo-prompt { padding-block: 7px; }
+  .site #home-overview .workspace-demo-stage-heading { min-height: 28px; padding-block: 4px; }
+  .site #home-overview .workspace-demo-image-stage { height: clamp(120px, 18svh, 140px); }
+  .site #home-overview .infinite-toolbar {
+    top: 2px;
+    left: 4px;
+    gap: 5px;
+    padding: 1px 5px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .site #home-overview .infinite-node { padding: 4px; }
+  .site #home-overview .infinite-node header { height: 18px; padding: 0 1px 3px; font-size: 9px; }
+  .site #home-overview .infinite-source { top: 15%; }
+  .site #home-overview .infinite-result { top: 28%; }
+  .site #home-overview .infinite-bottom { left: 4px; right: 4px; bottom: 2px; font-size: 8px; line-height: 12px; }
+  .site #home-overview .infinite-bottom > span:last-child { padding: 2px 3px; }
+}
+
+@media (max-width: 800px) {
   /* Keep every step reachable, with distinct finger-sized targets. */
   .site .workspace-split-hero .workspace-step-rail {
     width: 100%;
@@ -125,8 +405,8 @@
   .site #workspace-install .detail-flow > li:first-child { padding-top: 0; border-top: 0; }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 700px) {
   .site .workspace-product-heading #workspace-overview-title {
-    font-size: clamp(20px, 6.7vw, 24px);
+    font-size: clamp(20px, 5.8vw, 26px);
   }
 }

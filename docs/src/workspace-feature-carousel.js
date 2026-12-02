@@ -1,15 +1,15 @@
 import {ref,computed,watch,onMounted,onBeforeUnmount} from '/billus-ai-website-preview/vendor/vue.esm-browser.prod.js';
 
 // A single index drives the feature heading, selected tab and panel content.
-export function useWorkspaceFeatureCarousel({page,index,count,paused,durations=[]}){
+export function useWorkspaceFeatureCarousel({page,index,count,paused,durations=[],activePage='home'}){
  const root=ref(null),visible=ref(false),hovered=ref(false),focused=ref(false),hidden=ref(document.hidden),reduced=ref(false);
- const playing=computed(()=>page.value==='home'&&visible.value&&!paused.value&&!hovered.value&&!focused.value&&!hidden.value&&!reduced.value);
+ const playing=computed(()=>page.value===activePage&&visible.value&&!paused.value&&!hovered.value&&!focused.value&&!hidden.value&&!reduced.value);
  let timer=null,observer=null,motionQuery=null;
  function clear(){if(timer){clearTimeout(timer);timer=null;}}
  function restart(){clear();if(playing.value)timer=setTimeout(()=>{index.value=(index.value+1)%count;},durations[index.value]||4200);}
  function observe(){
   observer?.disconnect();visible.value=false;
-  if(page.value!=='home'||!root.value)return;
+  if(page.value!==activePage||!root.value)return;
   if(!('IntersectionObserver' in window)){visible.value=true;return;}
   observer=new IntersectionObserver(entries=>{visible.value=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.2);},{threshold:[0,.2]});
   observer.observe(root.value);

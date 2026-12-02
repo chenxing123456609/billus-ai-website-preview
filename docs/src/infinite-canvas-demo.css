@@ -1,0 +1,35 @@
+/* The plan, prompt and rendering use the component's single playback clock. */
+.infinite-demo.is-conversation-demo .infinite-toolbar{top:10px;padding:5px 10px;font-size:14px;line-height:20px}
+.site .workspace-demo-image-stage .infinite-demo.is-conversation-demo :is(.infinite-source,.infinite-result,.infinite-wire,.infinite-drag,.infinite-drop-zone,.infinite-generating,.infinite-progress i,.infinite-output,.infinite-done){animation:none}
+.infinite-demo.is-conversation-demo .infinite-source{top:14%;opacity:0;transform:translateY(5px);transition:opacity 180ms ease-out,transform 180ms ease-out}
+.infinite-demo.is-conversation-demo[data-reference=true] .infinite-source{opacity:1;transform:none}
+.infinite-demo.is-conversation-demo .infinite-result{opacity:0;transform:translateY(5px);transition:opacity 220ms ease-out,transform 220ms ease-out}
+.infinite-demo.is-conversation-demo[data-result=true] .infinite-result{opacity:1;transform:none}
+.infinite-demo.is-conversation-demo .infinite-wire{opacity:0;transition:opacity 220ms ease-out}
+.infinite-demo.is-conversation-demo[data-sent=true] .infinite-wire{opacity:1}
+.infinite-demo.is-conversation-demo .infinite-wire-flow{animation:none}
+.infinite-demo.is-conversation-demo[data-phase=generating] .infinite-wire-flow{animation:canvas-flow 1.4s linear infinite}
+.infinite-demo.is-conversation-demo .infinite-drop-zone{transition:opacity 180ms ease-out}
+.infinite-demo.is-conversation-demo[data-reference=true] .infinite-drop-zone{opacity:0}
+.infinite-demo.is-conversation-demo .infinite-prompt{position:absolute;z-index:3;min-height:78px;padding:10px 12px;border:1px solid #dbe7d3;border-radius:12px;background:#ffffffed;box-shadow:0 8px 20px #3653250c;opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity 220ms ease-out,transform 220ms ease-out}
+.infinite-demo.is-conversation-demo[data-prompt=true] .infinite-prompt{opacity:1;transform:none}
+.infinite-prompt-label{display:block;color:#94a188;font-size:10px;line-height:16px}
+.site .infinite-demo.is-conversation-demo .infinite-prompt>p{min-height:1.65em;margin:4px 27px 7px 0;color:#526d40;font-size:12px;line-height:1.65;font-weight:500;white-space:normal;overflow-wrap:break-word;text-align:left;text-wrap:wrap}
+.infinite-prompt-send{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#80b65d;color:#fff;transition:background 180ms ease-out}
+.infinite-prompt-send>svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.infinite-demo[data-sent=true] .infinite-prompt-send{background:#5f9448}
+.infinite-type-caret{display:inline-block;width:1px;height:12px;margin-left:2px;vertical-align:-1px;background:#76a550;animation:infinite-caret 850ms steps(2,end) infinite}
+.site .workspace-demo-image-stage .infinite-demo.is-conversation-demo .infinite-output{opacity:0;transform:translateY(3px);transition:opacity 250ms ease-out,transform 250ms ease-out}
+.site .workspace-demo-image-stage .infinite-demo.is-conversation-demo[data-complete=true] .infinite-output{opacity:1;transform:none}
+.infinite-demo.is-conversation-demo .infinite-done{opacity:0;transition:opacity 180ms ease-out}
+.infinite-demo.is-conversation-demo[data-complete=true] .infinite-done{opacity:1}
+.infinite-demo.is-conversation-demo[data-complete=true] .infinite-generating{opacity:0;visibility:hidden}
+.infinite-demo.is-conversation-demo .infinite-spinner{animation:none}
+.infinite-demo.is-conversation-demo[data-phase=generating] .infinite-spinner{animation:canvas-spin 1s linear infinite}
+.infinite-demo.is-conversation-demo[data-playing=false] *{animation-play-state:paused}
+@keyframes infinite-caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.infinite-demo.is-conversation-demo *{transition:none!important}.infinite-type-caret{display:none}}
+@media(max-width:800px){
+ .site .workspace-demo-image-stage>.infinite-demo.is-conversation-demo,
+ .site #home-overview .workspace-demo-image-stage>.infinite-demo.is-conversation-demo{inset:auto auto auto 50%;top:50%;width:600px;height:400px;transform:translate(-50%,-50%) scale(var(--infinite-fit,.4));transform-origin:center}
+}
