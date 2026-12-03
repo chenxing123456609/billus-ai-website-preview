@@ -33,7 +33,6 @@ export default {
           <p class="open-model-hero-description">{{t('面向建筑、室内与景观场景，围绕图像生成、参考图编辑与空间表达持续研发。通过毕鲁斯智能体，衔接企业知识、项目任务与成果整理。')}}</p>
           <div class="open-model-hero-actions product-hero-actions">
             <a class="button button-green" href="/products/open-models/downloads" @click="navigate('/products/open-models/downloads', $event)">{{t('查看模型档案')}} <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="#model-capabilities">{{t('了解模型能力')}} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -78,7 +77,7 @@ export default {
         <article v-for="(model,index) in modelArchive" :key="model.slug" class="model-archive-row" :id="model.slug">
           <div class="model-row-index">{{String(index+1).padStart(2,'0')}}</div>
           <div class="model-row-content"><p class="model-row-version">{{model.version}}</p><h2>{{t(model.title)}}</h2><p class="model-row-scope"><time v-if="model.date" :datetime="model.date"><template v-if="model.dateLabel">{{t(model.dateLabel)}} · </template>{{model.date.replaceAll('-','.')}} · </time><time v-if="model.sourceArticleDate" :datetime="model.sourceArticleDate">{{t('报道日期')}} · {{model.sourceArticleDate.replaceAll('-','.')}} · </time>{{t(model.scope)}}</p><details class="model-row-details"><summary>{{t('版本说明')}}</summary><p>{{t(model.note)}}</p></details></div>
-          <div class="model-row-action"><span class="model-status" :class="{'is-checked':model.checked}">{{t(model.status)}}</span><span v-if="model.releaseType==='closed'" class="model-availability">{{t('该阶段为闭源发布')}}</span><span v-else-if="!model.modelUrl && !model.sourceUrl" class="model-availability">{{t('下载入口待核对')}}</span><a v-if="model.modelUrl" :href="model.modelUrl" target="_blank" rel="noopener noreferrer">{{t('查看模型页')}} <span aria-hidden="true">↗</span></a><a v-if="model.sourceUrl" :href="model.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('查看发布原文')}} <span aria-hidden="true">↗</span></a></div>
+          <div class="model-row-action"><a v-if="model.modelUrl" :href="model.modelUrl" target="_blank" rel="noopener noreferrer">{{t('查看模型页')}} <span aria-hidden="true">↗</span></a><a v-if="model.sourceUrl" :href="model.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('查看发布原文')}} <span aria-hidden="true">↗</span></a></div>
         </article>
       </section>
     </template>
