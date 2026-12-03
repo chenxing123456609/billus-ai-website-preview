@@ -2,14 +2,14 @@ import {locale} from './i18n.js';
 import {companyBackgroundContent} from './company-background-content.js';
 
 export default{
- props:{active:{type:String,default:''}},
+ props:{continuous:Boolean,active:{type:String,default:''}},
  setup(){
   const copy=value=>value&&typeof value==='object'&&'zh' in value?(locale.value==='en'?value.en:value.zh):value;
   const join=values=>values.map(copy).join(locale.value==='en'?', ':'、');
   return{data:companyBackgroundContent,copy,join};
  },
  template:`<div class="about-company-background">
-  <section v-show="active==='company-expertise'" :aria-hidden="active!=='company-expertise'" id="company-expertise" class="about-company-section" aria-labelledby="company-expertise-title">
+  <section v-show="continuous||active==='company-expertise'" :aria-hidden="!continuous&&active!=='company-expertise'" id="company-expertise" class="about-company-section" aria-labelledby="company-expertise-title">
    <div class="about-company-inner">
     <h2 id="company-expertise-title">{{copy(data.team.label)}}</h2>
     <div class="about-company-prose">
@@ -18,7 +18,7 @@ export default{
     </div>
    </div>
   </section>
-  <section v-show="active==='company-ecosystem'" :aria-hidden="active!=='company-ecosystem'" id="company-ecosystem" class="about-company-section" aria-labelledby="company-ecosystem-title">
+  <section v-show="continuous||active==='company-ecosystem'" :aria-hidden="!continuous&&active!=='company-ecosystem'" id="company-ecosystem" class="about-company-section" aria-labelledby="company-ecosystem-title">
    <div class="about-company-inner">
     <h2 id="company-ecosystem-title">{{copy(data.ecosystem.label)}}</h2>
     <div class="about-company-prose">
@@ -29,7 +29,7 @@ export default{
     </div>
    </div>
   </section>
-  <section v-show="active==='company-services'" :aria-hidden="active!=='company-services'" id="company-services" class="about-company-section" aria-labelledby="company-services-title">
+  <section v-show="continuous||active==='company-services'" :aria-hidden="!continuous&&active!=='company-services'" id="company-services" class="about-company-section" aria-labelledby="company-services-title">
    <div class="about-company-inner">
     <h2 id="company-services-title">{{copy(data.services.label)}}</h2>
     <div class="about-company-prose">
@@ -39,7 +39,7 @@ export default{
     </div>
    </div>
   </section>
-  <section v-show="active==='company-vision'" :aria-hidden="active!=='company-vision'" id="company-vision" class="about-company-section" aria-labelledby="company-vision-title">
+  <section v-show="continuous||active==='company-vision'" :aria-hidden="!continuous&&active!=='company-vision'" id="company-vision" class="about-company-section" aria-labelledby="company-vision-title">
    <div class="about-company-inner">
     <h2 id="company-vision-title">{{copy(data.vision.label)}}</h2>
     <div class="about-company-prose">

@@ -11,6 +11,14 @@ import {companyNewsEnglish} from '../company-news-content.js';
 import {openModelsEnglish} from '../open-models-content.js';
 
 export const english = {
+  "关于使用方式、项目准备和企业接入，先了解你关心的问题。": "Find clear answers about getting started, project preparation and enterprise integration.",
+  "还有其他问题？": "Still have questions?",
+  "查看使用手册，了解安装配置与项目操作。": "Explore the manual for setup, configuration and project workflows.",
+  "查看手册": "View manual",
+  "开启你的空间项目": "Your next space project",
+  "从一次点击开始": "starts with one click.",
+  "连接需求、参考资料与企业知识，让方案创作、连续修改和成果整理，在同一项目中自然衔接。": "Bring briefs, references and company knowledge into WORKSPACE, connecting design creation, ongoing revisions and deliverables in one project.",
+  "绿色创作空间中的笔记本电脑示意": "Illustration of a laptop in a green creative workspace",
   '梳理行业信息，明确项目方向': 'Organize industry insights to define the project direction.',
   '生成空间方案，持续优化设计': 'Generate spatial proposals and refine the design.',
   '结合品牌资料，制作视觉内容': 'Create visual content using brand references.',
@@ -1066,3 +1074,6 @@ Object.assign(english,{"六大核心能力": "Six core capabilities", "连接企
 
 // User-supplied WORKSPACE core capability labels, 2026-11-30.
 Object.assign(english,{"市场调研":"Market research","空间设计":"Spatial design","品牌视觉":"Brand identity","产品选配":"Product selection","预算报价":"Budget estimate","项目协同":"Project collaboration"});
+
+// Centered model-square FAQ.
+Object.assign(english,{"常见问题解答":"Frequently asked questions","更多接入与使用信息，请查看":"For more setup and usage information, see","模型广场帮助文档":"Model Square documentation"});

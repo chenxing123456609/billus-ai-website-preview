@@ -14,7 +14,7 @@ export function createHomeScrollSnap(){
   return false;
  }
  function onWheel(event){
-  if(!enabled||reduced.matches||event.defaultPrevented||event.ctrlKey||!event.cancelable)return;
+  if(!enabled||mobile.matches||reduced.matches||event.defaultPrevented||event.ctrlKey||!event.cancelable)return;
   if(Math.abs(event.deltaX)>Math.abs(event.deltaY)||!event.deltaY)return;
   if(document.querySelector('.primary-nav.open'))return;
   const target=event.target instanceof Element?event.target:null;

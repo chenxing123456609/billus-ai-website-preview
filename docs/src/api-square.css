@@ -309,3 +309,64 @@ html[lang=en] .api2-hero h1 strong{display:block}
 @media(prefers-reduced-motion:reduce){.home-api-feature{transition:none}}
 
 .site button.home-model-more{border:0;background:none;padding:0;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center}
+/* Questions and the closing invitation are separate presentation screens. */
+.site .api-square-page>.api2-faq-section{display:flex;align-items:center;padding-block:64px}
+.site .api-square-page>.api2-orbit-final{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 82px);padding:56px 0 64px;background:#fff}
+.site .api2-orbit-final>.wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.site .api2-orbit-final h2{margin:0 0 16px;font-weight:700;letter-spacing:0;font-size:36px;line-height:48px}
+.site .api2-orbit-final .wrap>p{margin:0;color:var(--muted)}
+.site .api2-orbit-final .button{margin-top:30px}
+.api2-model-orbit{position:relative;width:min(640px,100%);height:230px;margin-bottom:24px;isolation:isolate}
+.api2-model-orbit:before{content:"";position:absolute;inset:10% 12% 0;z-index:-1;background:radial-gradient(ellipse,rgb(184 217 162 / 26%),transparent 70%)}
+.api2-orbit-line{position:absolute;inset:0;width:100%;height:100%;stroke:#dbe5d6;stroke-width:1}
+.api2-orbit-node{position:absolute;display:grid;place-items:center;width:58px;height:58px;border:1px solid #e6ebe2;border-radius:50%;background:#fff;box-shadow:0 5px 18px #283d1510;transform:translate(-50%,-50%)}
+.api2-orbit-node img{width:34px;height:34px;object-fit:contain}
+.api2-orbit-node>svg{width:28px;height:28px;color:#39772e}
+.api2-orbit-node small{position:absolute;top:calc(100% + 10px);white-space:nowrap;font-size:12px;color:#74816d}
+.orbit-code{left:7%;top:77%}.orbit-claude{left:25%;top:32%}.orbit-gemini{left:50%;top:15%}.orbit-openai{left:75%;top:32%}.orbit-codex{left:93%;top:77%}
+.api2-orbit-center{position:absolute;left:50%;top:73%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:#f4f8ef;box-shadow:0 8px 26px #3f622314}
+.api2-orbit-center img{width:56px;height:56px;object-fit:contain}
+.site .api-ending>.api2-final.api2-orbit-final{padding-block:16px}
+.site .api-ending .api2-model-orbit{width:min(700px,100%);height:188px;margin-bottom:64px}
+.site .api-ending .api2-orbit-node{width:44px;height:44px}
+.site .api-ending .api2-orbit-node img{width:28px;height:28px}
+.site .api-ending .api2-orbit-center{top:68%;width:60px;height:60px;border-radius:16px}
+.site .api-ending .api2-orbit-center img{width:44px;height:44px}
+.site .api-ending .api2-orbit-final .button{margin-top:32px}
+.site .api-ending .api2-orbit-final h2.product-section-title{margin-bottom:24px}
+.site .api-ending .full-footer{padding-top:32px}
+.site .api-ending .footer-bottom{margin-top:16px;padding-block:18px}
+html.product-scroll-snap .site>.site-ending.api-ending{min-height:calc(100svh - var(--product-header-height))}
+@media(max-width:800px){
+ .site .api-square-page>.api2-faq-section{padding-block:56px}
+ .site .api-square-page>.api2-orbit-final{min-height:0;padding:72px 0}
+ .site .api2-orbit-final h2{font-size:28px;line-height:38px}
+ .api2-model-orbit{height:180px;margin-bottom:30px}
+ .api2-orbit-node{width:44px;height:44px}.api2-orbit-node img{width:28px;height:28px}
+ .api2-orbit-node small{font-size:10px}
+ .api2-orbit-center{width:60px;height:60px;border-radius:16px}.api2-orbit-center img{width:44px;height:44px}
+}
+
+/* Centered FAQ layout matching the supplied reference, 2026-12-03. */
+.site .api-square-page>.api2-faq-section{padding-block:64px;border-block:0;background:#fff}
+.site .api2-faq-layout.wrap{display:block;width:min(896px,calc(100% - 96px));margin-inline:auto}
+.site .api2-faq-layout>header{text-align:center;margin:0 0 64px}
+.site .api2-faq-layout>header h2{margin:0}
+.site .api2-faq-list details{border-bottom:1px solid #dce5ef}
+.site .api2-faq-list details:first-child{border-top:1px solid #dce5ef}
+.site .api2-faq-list summary{align-items:center;min-height:73px;padding:20px 12px;gap:24px;font-size:18px;line-height:32px;font-weight:400}
+.site .api2-faq-list summary>span{color:#8da0b6;font-size:24px;line-height:24px;font-weight:400}
+.site .api2-faq-list details>p{max-width:none;margin:0;padding:0 52px 24px 12px;font-size:16px;line-height:28px}
+.site .api2-faq-help{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:6px;row-gap:4px;margin:64px 0 0;font-size:14px;line-height:24px;color:var(--muted);text-align:center}
+.site .api2-faq-help>a{display:inline-flex;align-items:center;gap:4px;min-height:32px;color:var(--brand);text-underline-offset:4px}
+.site .api2-faq-help>a:hover{text-decoration:underline}
+.site .api2-faq-help svg{width:16px;height:16px;flex:none}
+@media(max-width:800px){
+ .site .api-square-page>.api2-faq-section{padding-block:56px}
+ .site .api2-faq-layout.wrap{width:calc(100% - 40px)}
+ .site .api2-faq-layout>header{margin-bottom:36px}
+ .site .api2-faq-list summary{min-height:72px;padding:20px 8px;gap:16px;font-size:16px;line-height:28px}
+ .site .api2-faq-list details>p{padding:0 36px 20px 8px}
+ .site .api2-faq-help{margin-top:36px}
+ .site .api2-faq-help>a{min-height:44px}
+}

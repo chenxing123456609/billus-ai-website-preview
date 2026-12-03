@@ -8,7 +8,7 @@ import WorkspaceImageCompare from './workspace-image-compare.js';
 export default {
  components:{InfiniteCanvasDemo,WorkspaceImageCompare},
  setup(){
-  const demo=useWorkspaceDemo({page:ref('workspace'),slides,initialIndex:0,activePage:'workspace',interval:4200});
+  const demo=useWorkspaceDemo({page:ref('workspace'),slides,initialIndex:0,activePage:'workspace',interval:2600});
   const text=(zh,en)=>locale.value==='en'?en:zh;
   const groups=[{start:0,end:0,zh:'梳理资料',en:'Brief'},{start:1,end:3,zh:'生成与修改',en:'Create'},{start:4,end:7,zh:'分析与核对',en:'Review'},{start:8,end:12,zh:'整理与交付',en:'Deliver'}];
   const group=computed(()=>groups.find(g=>demo.index.value>=g.start&&demo.index.value<=g.end));

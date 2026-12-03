@@ -90,6 +90,14 @@ export default{
    <article><span class="api2-step-number" aria-hidden="true">02</span><h3>{{t('团队采购与服务安排')}}</h3><p>{{t('结合用量、周期、权限与开票需求，确认具体合作条件。')}}</p><div class="api2-enterprise-terms"><span>{{t('用量')}}</span><span>{{t('周期')}}</span><span>{{t('条款')}}</span></div><button class="button button-dark" @click="contact">{{t('沟通长期合作')}}<ApiIcon name="arrow"/></button></article></div>
   </section>
 
-  <section class="api2-section api2-faq-section" id="api-faq"><div class="wrap api2-faq-layout"><header><h2 class="product-section-title">{{t('接入与合作常见问题')}}</h2><p>{{t('开始之前，先了解清楚。')}}</p></header><div class="api2-faq-list"><details v-for="item in apiFaq" :key="item.q"><summary>{{t(item.q)}}<span aria-hidden="true">+</span></summary><p>{{t(item.a)}}</p></details></div></div></section>
+  <section class="api2-section api2-faq-section" id="api-faq" aria-labelledby="api2-faq-title">
+   <div class="wrap api2-faq-layout">
+    <header><h2 id="api2-faq-title" class="product-section-title">{{t('常见问题解答')}}</h2></header>
+    <div class="api2-faq-list"><details v-for="item in apiFaq" :key="item.q"><summary>{{t(item.q)}}<span aria-hidden="true">+</span></summary><p>{{t(item.a)}}</p></details></div>
+    <p class="api2-faq-help"><span>{{t('更多接入与使用信息，请查看')}}</span><a href="/support/manual/claude" @click="navigate('/support/manual/claude',$event)"><ApiIcon name="arrow"/>{{t('模型广场帮助文档')}}</a></p>
+   </div>
+
+  </section>
+
  </div>`
 };

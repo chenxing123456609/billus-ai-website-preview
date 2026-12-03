@@ -55,3 +55,29 @@
 @media(prefers-reduced-motion:reduce){
  .about-story-scene .about-rabbit-particles,.about-story-scene .about-rabbit-canvas,.about-story-scene .about-story-hero-copy,.about-story-scene .about-story-reading,.about-story-scene .about-company-copy>p,.about-profile-replay{transition:none!important}
 }
+
+/* Soft green atmosphere and vertical code shared by the about chapters. */
+.about-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;background:radial-gradient(ellipse at 9% 2%,rgb(190 224 161 / 18%),transparent 56%),radial-gradient(ellipse at 93% 16%,rgb(203 233 180 / 15%),transparent 54%),linear-gradient(180deg,#f4f8ef 0%,#f8fbf5 39%,#fdfefb 72%,#fff 100%)}
+.about-atmosphere:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 39% 53% at 50% 55%,rgb(255 255 255 / 93%) 0%,rgb(255 255 255 / 74%) 58%,transparent 100%)}
+.about-atmosphere-code{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(#000 0%,rgb(0 0 0 / 78%) 34%,rgb(0 0 0 / 35%) 72%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,rgb(0 0 0 / 78%) 34%,rgb(0 0 0 / 35%) 72%,transparent 100%)}
+.about-code-column{position:absolute;left:var(--code-x);top:var(--code-top);display:block;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-family:Consolas,"Courier New",monospace;font-size:var(--code-size);font-weight:400;line-height:1;letter-spacing:9px;color:#43842c;opacity:var(--code-alpha);animation:about-code-drift var(--code-duration) ease-in-out var(--code-delay) infinite alternate;will-change:transform}
+@keyframes about-code-drift{from{transform:translateY(-12px)}to{transform:translateY(32px)}}
+@media(max-width:800px){
+ .about-atmosphere{background:radial-gradient(ellipse at 0 0,rgb(190 224 161 / 14%),transparent 65%),linear-gradient(180deg,#f5f9f1 0%,#fbfdf8 50%,#fff 100%)}
+ .about-atmosphere:after{background:linear-gradient(90deg,transparent,rgb(255 255 255 / 78%) 12%,rgb(255 255 255 / 78%) 88%,transparent)}
+ .about-code-column:nth-child(even){display:none}
+ .about-code-column{letter-spacing:11px;opacity:calc(var(--code-alpha)*.8)}
+}
+@media(prefers-reduced-motion:reduce){.about-code-column{animation:none;will-change:auto}}
+
+/* The mobile about page is a continuous document, rather than a chapter player. */
+@media(max-width:800px){
+ .site .about-story-page{height:auto;overflow:clip}
+ .site .about-story-hero.about-story-scene{display:block;height:auto;max-height:none;min-height:0;padding:0 32px 48px;overflow:clip}
+ .site .about-story-scene .about-story-hero-copy{position:relative;inset:auto;top:auto;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 68px);opacity:1;transform:none;pointer-events:auto;transition:none}
+ .site .about-story-scene .about-rabbit-particles{inset:0 0 auto;height:calc(100svh - 68px);opacity:.9}
+ .site .about-story-scene .about-story-reading,.site .about-story-scene .about-company-section{position:relative;display:block;width:100%;height:auto;max-height:none;min-height:0;margin:0 auto;padding:48px 0;overflow:visible;opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:none}
+ .site .about-story-scene .about-company-copy>p{opacity:1;transform:none;transition:none}
+ .site .about-story-scene .about-code-canvas,.site .about-story-scene .about-chapter-controls{display:none}
+}
+@media(max-width:520px){.site .about-story-hero.about-story-scene{padding-inline:20px}}

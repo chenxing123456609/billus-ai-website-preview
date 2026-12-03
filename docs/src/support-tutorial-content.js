@@ -33,17 +33,17 @@ export function applySupportTutorials(content){
  ];
  content['model-square']={
   path:'/support/manual/model-square',
-  title:c('模型广场介绍','About Model Square'),
+  title:c('毕鲁斯API开放平台介绍','About Billus API Open Platform'),
   group:'快速上手',
-  lead:c('了解模型广场的线上访问方式、代码模型服务和接入前需要确认的事项','Learn how to access Model Square online, what coding-model services it covers, and what to confirm before connecting'),
+  lead:c('了解毕鲁斯API开放平台的线上访问方式、代码模型服务和接入前需要确认的事项','Learn how to access Billus API Open Platform online, what coding-model services it covers, and what to confirm before connecting'),
   sections:[
-   section('model-square-intro','模型广场是什么','What is Model Square?','Billus 毕鲁斯 AI 模型广场通过浏览器访问，面向使用 Claude Code、Codex 等开发工具的个人开发者和企业团队，提供相关代码模型 API 服务；BILLUS AI WORKSPACE 则是单独的电脑客户端，需要下载安装后使用','Billus AI Model Square is accessed in a browser and offers coding-model API services for developers and teams using tools such as Claude Code and Codex; BILLUS AI WORKSPACE is a separate desktop app that must be installed'),
+   section('model-square-intro','毕鲁斯API开放平台是什么','What is Billus API Open Platform?','毕鲁斯API开放平台通过浏览器访问，面向使用 Claude Code、Codex 等开发工具的个人开发者和企业团队，提供相关代码模型 API 服务；BILLUS AI WORKSPACE 则是单独的电脑客户端，需要下载安装后使用','Billus API Open Platform is accessed in a browser and offers coding-model API services for developers and teams using tools such as Claude Code and Codex; BILLUS AI WORKSPACE is a separate desktop app that must be installed'),
    section('model-square-start','如何开始','Getting started','先说明所用开发工具、任务场景和预估用量，再按当前服务说明核对可用模型、接入方式和使用权限；配置后用不含敏感资料的小任务验证连接与结果','Describe your development tool, task and expected usage; then confirm available models, connection methods and access permissions against the current service guide; after setup, test the connection with a small task that contains no sensitive information',{
     steps:[step('明确需求','Describe your needs','确认使用 Claude Code、Codex 或其他工具，以及主要任务和预估用量','Identify whether you use Claude Code, Codex or another tool, along with your main tasks and expected usage'),step('核对服务','Confirm the service','按当前说明确认模型标识、服务地址、认证方式与使用支持范围','Confirm model identifiers, the service URL, authentication and support scope against current instructions'),step('完成验证','Run a small test','使用获授权的配置完成一次小任务，检查连接、结果和计费信息','Run a small task with authorized settings and check the connection, output and billing information')]
    }),
-   section('model-square-terms','计费与服务说明','Billing and service terms','具体模型、价格基准、币种、计费单位及开票条件，以开通前双方确认的服务说明为准；模型广场与电脑客户端的账号、额度和功能范围分别核对。','Confirm models, pricing references, currency, billing units and invoicing terms in the agreed service details before activation. Check accounts, quotas and features separately for Model Square and the desktop app.'),
-   section('model-square-next','继续了解','Continue exploring','进入模型广场产品页查看当前介绍，也可以先阅读使用政策和对应开发工具的配置教程。','Read the current Model Square product overview, usage policy and the setup guide for your development tool.',{
-    links:[link('查看模型广场','View Model Square','产品介绍与当前服务说明','Product overview and current service information','/products/api-model-square'),link('阅读 Billus API使用政策','Read the Billus API usage policy','了解API适用范围与使用规范','Review the API scope and acceptable use','/support/usage-policy')]
+   section('model-square-terms','计费与服务说明','Billing and service terms','具体模型、价格基准、币种、计费单位及开票条件，以开通前双方确认的服务说明为准；毕鲁斯API开放平台与电脑客户端的账号、额度和功能范围分别核对。','Confirm models, pricing references, currency, billing units and invoicing terms in the agreed service details before activation. Check accounts, quotas and features separately for Billus API Open Platform and the desktop app.'),
+   section('model-square-next','继续了解','Continue exploring','进入毕鲁斯API开放平台产品页查看当前介绍，也可以先阅读使用政策和对应开发工具的配置教程。','Read the current Billus API Open Platform product overview, usage policy and the setup guide for your development tool.',{
+    links:[link('查看毕鲁斯API开放平台','View Billus API Open Platform','产品介绍与当前服务说明','Product overview and current service information','/products/api-model-square'),link('阅读 Billus API使用政策','Read the Billus API usage policy','了解API适用范围与使用规范','Review the API scope and acceptable use','/support/usage-policy')]
    })
   ]
  };

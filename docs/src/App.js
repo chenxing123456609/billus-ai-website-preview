@@ -2,6 +2,7 @@ import InfiniteCanvasDemo from './InfiniteCanvasDemo.js';
 import WorkspaceHeroTitle from './WorkspaceHeroTitle.js';
 import WorkspaceEntrance from './WorkspaceEntrance.js';
 import WorkspaceTaskShowcase from './WorkspaceTaskShowcase.js';
+import WorkspaceCoreAccordion from './WorkspaceCoreAccordion.js';
 import SharedBalance from './SharedBalance.js';
 import EnterpriseWorkspacePage from './EnterpriseWorkspacePage.js';
 import HomeAdvantages from './HomeAdvantages.js';
@@ -66,7 +67,7 @@ const paths={
 };
 const Icon={props:{name:String},setup(){return{paths}},template:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="paths[name] || paths.arrow"/></svg>'};
 export default{
- components:{HomePartnerWall,WorkspaceTaskShowcase,EnterpriseWorkspacePage,InfiniteCanvasDemo,WorkspaceHeroTitle,WorkspaceEntrance,SharedBalance,HomeAdvantages,HomeApiTitle,HomeApiModelFlow,ApiPriceAmount,Icon,ContentPage,CompanyPage,SupportPage,TeamPage,NewsPage,OpenModelsPage,ApiSquarePage,WorkspaceImageCompare,WorkspaceFeatureDemo},
+ components:{HomePartnerWall,WorkspaceTaskShowcase,WorkspaceCoreAccordion,EnterpriseWorkspacePage,InfiniteCanvasDemo,WorkspaceHeroTitle,WorkspaceEntrance,SharedBalance,HomeAdvantages,HomeApiTitle,HomeApiModelFlow,ApiPriceAmount,Icon,ContentPage,CompanyPage,SupportPage,TeamPage,NewsPage,OpenModelsPage,ApiSquarePage,WorkspaceImageCompare,WorkspaceFeatureDemo},
  setup(){
   const {root:closingBrandRoot,phase:closingBrandPhase,typed:closingBrandTyped,finish:finishClosingBrandEntrance}=useHomeBrandEntrance();
   const menuOpen=ref(false),activeScene=ref(0),compare=ref(42),activeModal=ref(''),dialog=ref(null),requestSent=ref(false),contactName=ref(''),contactWay=ref(''),selectedModel=ref(null);
@@ -143,7 +144,7 @@ export default{
   const pageTitle=computed(()=>page.value==='enterprise'?'WORKSPACE 企业使用功能':['manual','usage','policy'].includes(page.value)?supportContent[supportDocKey.value].title:page.value==='team'?companyContent.team.title:page.value==='news'?(companyContent.news.items.find(item=>item.slug===newsSlug.value)?.title||companyContent.news.title):page.value==='openModels'?'开源模型':page.value==='modelDownloads'?'往期模型':siteContent[page.value]?.title||(page.value==='workspace'?'毕鲁斯智能体':page.value==='api'?'API 模型广场':'把未来，做成生活。'));
   const copiedFooter=ref(''),footerStatus=ref(''),selectedProduct=ref('毕鲁斯智能体');
   const guideTab=ref('install');
-  const productAnchors=computed(()=>page.value==='workspace'?[{id:'workspace-overview',name:'产品介绍'},{id:'workspace-task',name:locale.value==='en'?'Project workflow':'完整任务'},{id:'workspace-faq',name:'使用须知'},{id:'workspace-install',name:'下载与安装'}]:[{id:'api-overview',name:'产品介绍'},{id:'api-benefits',name:'服务优势'},{id:'api-guide',name:'使用帮助'},{id:'api-faq',name:'常见问题'}]);
+  const productAnchors=computed(()=>page.value==='workspace'?[{id:'workspace-overview',name:'产品介绍'},{id:'workspace-task',name:locale.value==='en'?'Project workflow':'完整任务'},{id:'workspace-faq',name:'使用须知'}]:[{id:'api-overview',name:'产品介绍'},{id:'api-benefits',name:'服务优势'},{id:'api-guide',name:'使用帮助'},{id:'api-faq',name:'常见问题'}]);
   function stepGuide(delta){const tabs=['install','notes','policy'];guideTab.value=tabs[(tabs.indexOf(guideTab.value)+delta+tabs.length)%tabs.length];nextTick(()=>document.getElementById('guide-tab-'+guideTab.value)?.focus())}
   const apiFlow=[
    {title:'说明需求',body:'沟通场景、用量与希望使用的服务。'},
@@ -156,7 +157,8 @@ export default{
   function scrollToRoute(){
    nextTick(()=>requestAnimationFrame(()=>{
     const id=decodeURIComponent(location.hash.slice(1));
-    const target=id&&document.getElementById(id);
+    const anchor=id&&document.getElementById(id==='workspace-install'?'workspace-faq':id);
+    const target=anchor&&matchMedia('(min-width: 801px)').matches?(anchor.closest('.workspace-start-section')||anchor):anchor;
     if(target)target.scrollIntoView({behavior:'instant',block:'start'});else scrollTo({top:0,behavior:'instant'});
    }));
   }

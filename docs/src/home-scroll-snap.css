@@ -98,6 +98,7 @@ html.product-scroll-snap .site-ending>.full-footer{
  scroll-snap-align:none;
 }
 .site .api-ending>.api2-final{padding-block:clamp(24px,4svh,36px)}
+.site .workspace-ending>.closing-section>.closing-inner,
 .site .api-ending>.api2-final>.wrap{
  display:flex;
  flex-direction:column;
@@ -120,4 +121,10 @@ html.product-scroll-snap .site-ending>.full-footer{
 }
 @media(prefers-reduced-motion:reduce){
  html.product-scroll-snap{scroll-snap-type:none;scroll-behavior:auto}
+}
+
+/* Mobile pages follow the user's gesture without snapping to section edges. */
+@media(max-width:800px){
+ html,html.home-scroll-snap,html.product-scroll-snap,html.home-scroll-snap:has(.shared-balance){scroll-snap-type:none!important;scroll-behavior:auto!important}
+ .site *{scroll-snap-type:none!important;scroll-snap-align:none!important;scroll-snap-stop:normal!important}
 }

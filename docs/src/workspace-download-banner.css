@@ -1,0 +1,32 @@
+/* Centered WORKSPACE invitation with the user-supplied product visual. */
+.site .site-ending.workspace-ending>.workspace-download-section{padding:48px 0 0;background:#fff;border-top:0;overflow:hidden}
+.site .site-ending.workspace-ending>.workspace-download-section>.workspace-download-banner{display:flex;flex-direction:column;align-items:center;gap:24px;width:min(1200px,calc(100% - 64px));text-align:center}
+.site .workspace-download-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;width:100%;padding:0;background:transparent;border-radius:0}
+.site .workspace-ending .workspace-download-copy h2.product-section-title{max-width:1000px;margin:0;color:var(--bl-text,#171e18);font-size:36px;line-height:48px;font-weight:700;letter-spacing:0;text-wrap:balance}
+.workspace-download-copy h2>span{display:inline}
+.workspace-download-copy h2>span+span:before{content:' '}
+.site .workspace-download-copy>p{max-width:720px;margin:16px 0 0;color:var(--bl-muted,#616b61);font-size:16px;line-height:28px;text-wrap:balance}
+.site .workspace-download-banner .workspace-download-action{display:inline-flex;align-items:center;justify-content:center;align-self:center;gap:10px;min-height:48px;margin:24px 0 0;padding:12px 26px;border:0;border-radius:999px;background:var(--bl-action,#1b211c);color:#fff;font-size:16px;line-height:24px;white-space:nowrap;transition:background-color 180ms ease-out}
+.workspace-download-action>svg{width:18px;height:18px}
+.site .workspace-download-banner .workspace-download-action:hover{background:var(--bl-brand,#337a27)}
+.site .workspace-download-visual{position:relative;width:100%;max-width:1120px;min-width:0;margin:0;overflow:hidden;background:transparent;border-radius:0}
+.workspace-download-visual img{position:static;display:block;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:center;mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);transform:none}
+@media(min-width:801px) and (max-height:800px){
+ .site .site-ending.workspace-ending>.workspace-download-section{padding-top:32px}
+ .site .site-ending.workspace-ending>.workspace-download-section>.workspace-download-banner{gap:12px}
+ .site .workspace-download-copy>p{margin-top:12px}
+ .site .workspace-download-banner .workspace-download-action{margin-top:18px}
+ .workspace-download-visual img{max-height:320px}
+}
+@media(max-width:800px){
+ .site .site-ending.workspace-ending>.workspace-download-section{padding:48px 0 0}
+ .site .site-ending.workspace-ending>.workspace-download-section>.workspace-download-banner{width:calc(100% - 40px);gap:24px}
+ .site .workspace-ending .workspace-download-copy h2.product-section-title{font-size:28px;line-height:38px}
+ .workspace-download-copy h2>span{display:block}
+ .workspace-download-copy h2>span+span:before{content:none}
+ .site .workspace-download-copy>p{max-width:530px;margin-top:16px;font-size:16px;line-height:28px}
+ .site .workspace-download-banner .workspace-download-action{margin-top:22px}
+ .site .workspace-download-visual{width:calc(100% + 24px);max-width:none}
+ .workspace-download-visual img{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){.site .workspace-download-banner .workspace-download-action{transition:none}}

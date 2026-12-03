@@ -11,6 +11,7 @@ export function createScrollReveal() {
     'main .company-content-section', 'main .reader-layout > aside',
     'main .docs-grid > aside', 'main .sales-page-grid > *',
     'main .model-hero-copy', 'main .model-hero-visual',
+    '#workspace-models .workspace-model-row',
     'footer .footer-grid > *'
   ].join(',');
   function updateDepth() {
@@ -36,10 +37,12 @@ export function createScrollReveal() {
   function refresh() {
     clear();
     if (reduced.matches || !('IntersectionObserver' in window)) return;
-    const elements = [...document.querySelectorAll(selector)].filter(el=>!el.closest('.shared-balance,.home-advantages,.open-model-gallery-hero,.about-story-page'));
+    const elements = [...document.querySelectorAll(selector)].filter(el=>!el.matches('#workspace-models')&&!el.closest('.shared-balance,.home-advantages,.open-model-gallery-hero,.about-story-page'));
     elements.forEach((el, index) => {
       el.classList.add('scroll-reveal');
-      el.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
+      const modelCard = el.matches('#workspace-models .workspace-model-row');
+      const delay = modelCard ? [...el.parentElement.children].indexOf(el) * 80 : Math.min(index % 4, 3) * 65;
+      el.style.setProperty('--reveal-delay', `${delay}ms`);
     });
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {

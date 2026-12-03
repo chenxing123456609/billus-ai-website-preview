@@ -169,43 +169,33 @@
 
   <workspace-task-showcase></workspace-task-showcase>
 
- <section ref="workspaceFeatureRoot" class="workspace-features wrap workspace-product-features" id="workspace" aria-labelledby="workspace-title" @pointerenter="onWorkspaceFeaturePointerEnter" @pointerleave="onWorkspaceFeaturePointerLeave" @focusin="onWorkspaceFeatureFocusIn" @focusout="onWorkspaceFeatureFocusOut($event)">
-  <header class="workspace-feature-heading">
-   <h2 id="workspace-title" class="workspace-feature-fixed-title product-section-title" :aria-label="t('WORKSPACE 让设计工作更高效')">WORKSPACE {{t('让设计工作')}}<span>{{locale==='en'?' ':''}}{{t('更高效')}}</span></h2>
-   <div class="workspace-feature-subtitles" :data-direction="workspaceTitleDirection" :aria-live="workspaceFeaturePlaying?'off':'polite'" aria-atomic="true">
-    <div v-for="item in workspaceShowcaseTabs" :key="item.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-measure" aria-hidden="true"><p class="workspace-feature-subtitle-title">{{(t(item.title)+' '+t(item.accent)).replace(/[，,]/g,' ')}}</p></div>
-    <transition name="workspace-stage-subtitle" mode="out-in"><div :key="selectedWorkspaceTab.id" class="workspace-feature-subtitle-set workspace-feature-subtitle-current"><h3 id="workspace-stage-title" class="workspace-feature-subtitle-title">{{(t(selectedWorkspaceTab.title)+' '+t(selectedWorkspaceTab.accent)).replace(/[，,]/g,' ')}}</h3></div></transition>
-   </div>
-  </header>
-  <div class="workspace-feature-tabs" role="tablist" aria-label="创意构思、方案深化、成果交付">
-   <button v-for="(item,i) in workspaceShowcaseTabs" :key="item.id" role="tab" :id="'workspace-tab-'+item.id" aria-controls="workspace-feature-panel" :aria-selected="workspaceTabIndex===i" :tabindex="workspaceTabIndex===i?0:-1" @click="selectWorkspaceTab(i)" @keydown="onWorkspaceTabKeydown($event)"><span class="workspace-stage-action">{{t(item.label)}}</span></button>
-  </div>
-  <div class="workspace-feature-panel" role="tabpanel" id="workspace-feature-panel" :aria-labelledby="'workspace-tab-'+selectedWorkspaceTab.id" tabindex="0">
-   <div class="workspace-feature-copy">
-    <ul class="workspace-feature-list">
-     <li v-for="(feature,i) in selectedWorkspaceTab.features" :key="feature.title" :class="{'is-demo-active':featureDemoStep===i}"><button class="feature-step-action" type="button" @click="selectFeatureDemoStep(i)" :aria-pressed="featureDemoStep===i" :aria-expanded="featureDemoStep===i"><Icon :name="feature.icon"/><span><h4>{{feature.title}}</h4><span class="feature-step-body" :aria-hidden="featureDemoStep!==i"><span><p>{{feature.body}}</p></span></span></span></button></li>
-    </ul>
-   </div>
-   <figure class="workspace-feature-visual">
-    <workspace-feature-demo ref="featureDemoRef" :key="selectedWorkspaceTab.id" :stage="selectedWorkspaceTab.id" @step-change="featureDemoStep=$event"></workspace-feature-demo>
-   </figure>
-  </div>
- </section>
-
   <section class="workspace-data-section workspace-core-section" id="workspace-data" aria-labelledby="workspace-data-title"><div class="wrap">
    <header class="workspace-core-heading"><h2 id="workspace-data-title" class="product-section-title">六大核心能力</h2><p>连接企业资料、空间创作与成果整理，让项目工作持续推进。</p></header>
-   <ul class="workspace-core-grid">
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capResearch"/></span><h3>市场调研</h3><p class="workspace-core-description">梳理行业信息，明确项目方向</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capSpatial"/></span><h3>空间设计</h3><p class="workspace-core-description">生成空间方案，持续优化设计</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capBrand"/></span><h3>品牌视觉</h3><p class="workspace-core-description">结合品牌资料，制作视觉内容</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capProduct"/></span><h3>产品选配</h3><p class="workspace-core-description">引用商品资料，辅助选型搭配</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="calculator"/></span><h3>预算报价</h3><p class="workspace-core-description">结合选品清单，整理预算草稿</p></article></li>
-    <li><article class="workspace-core-card"><span class="workspace-data-icon"><Icon name="capTeam"/></span><h3>项目协同</h3><p class="workspace-core-description">集中项目资料，衔接成果交付</p></article></li>
-   </ul>
+   <workspace-core-accordion></workspace-core-accordion>
   </div></section>
-  <section class="workspace-model-section" id="workspace-models" aria-labelledby="workspace-model-title"><div class="wrap"><div class="workspace-model-heading"><h2 id="workspace-model-title" class="product-section-title">按任务选择模型</h2><p>文字、图像与视频模型分组呈现，便于在项目任务中查看和选择</p></div><dl class="workspace-model-list"><div class="workspace-model-row"><dt>文字模型</dt><dd><ul><li>qwen3.8-flash</li><li>qwen3.8-max</li><li>gpt-6.1-sol</li><li>gpt-6.2-astra</li><li>gpt-6.2-sol</li></ul></dd></div><div class="workspace-model-row"><dt>图像模型</dt><dd><ul><li>Billus 057A EDIT</li><li>Billus 060A EDIT</li><li>gemini-3-pro-image-preview</li><li>gpt-image-2.5-sunburst</li><li>gpt-image-2.6-flare</li><li>gpt-image-2.6-sunburst</li></ul></dd></div><div class="workspace-model-row"><dt>视频模型</dt><dd><ul><li>grok-imagine-video-1.5</li></ul></dd></div></dl><p class="workspace-model-note">演示所列模型名称供参考，实际可用范围以客户端当前版本与接入配置为准</p></div></section>
-<section class="detail-section wrap faq-section" id="workspace-faq"><div class="section-heading"><p class="eyebrow">GOOD TO KNOW</p><h2 class="product-section-title">开始之前，先了解这些</h2></div><div class="faq-list"><details v-for="item in workspaceFaq" :key="item.q"><summary>{{item.q}}<span>+</span></summary><p>{{item.a}}</p></details></div></section>
-    <section class="detail-section wrap workspace-install-section" id="workspace-install"><div class="section-heading"><h2 class="product-section-title">下载与安装</h2><a class="workspace-install-guide" href="/support/manual/agent/install" @click="navigate('/support/manual/agent/install',$event)">使用指南 <Icon name="arrow"/></a></div><ol class="detail-flow api-flow"><li v-for="(step,i) in workspaceInstallSteps" :key="step.title"><span>0{{i+1}}</span><h3 class="workspace-install-step-title"><span>{{step.title}}</span><a v-if="step.href" class="workspace-install-step-link" :href="step.href" target="_blank" rel="noopener noreferrer" aria-label="前往密钥页面（在新标签页中打开）" title="前往密钥页面（在新标签页中打开）"><Icon name="arrowUpRight"/></a></h3><p>{{step.body}}</p></li></ol></section>
+  <section class="workspace-model-section" id="workspace-models" aria-labelledby="workspace-model-title"><div class="wrap"><div class="workspace-model-heading"><h2 id="workspace-model-title" class="product-section-title">按任务选择模型</h2><p>文字、图像与视频模型分组呈现，便于在项目任务中查看和选择</p></div><dl class="workspace-model-list"><div class="workspace-model-row"><dt><span class="workspace-model-symbol"><Icon name="chat"/></span><span>文字模型<small>TEXT</small></span></dt><dd><ul><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/qwen-color.svg" alt="" width="20" height="20"><span>qwen3.8-flash</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/qwen-color.svg" alt="" width="20" height="20"><span>qwen3.8-max</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-6.1-sol</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-6.2-astra</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-6.2-sol</span></li></ul></dd></div><div class="workspace-model-row"><dt><span class="workspace-model-symbol"><Icon name="screen"/></span><span>图像模型<small>IMAGE</small></span></dt><dd><ul><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/brand-mark.webp" alt="" width="20" height="20"><span>Billus 057A EDIT</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/brand-mark.webp" alt="" width="20" height="20"><span>Billus 060A EDIT</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/gemini.png" alt="" width="20" height="20"><span>gemini-3-pro-image-preview</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-image-2.5-sunburst</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-image-2.6-flare</span></li><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="20" height="20"><span>gpt-image-2.6-sunburst</span></li></ul></dd></div><div class="workspace-model-row"><dt><span class="workspace-model-symbol"><Icon name="play"/></span><span>视频模型<small>VIDEO</small></span></dt><dd><ul><li><img class="workspace-model-brand" src="/billus-ai-website-preview/assets/model-brands/grok.svg" alt="" width="20" height="20"><span>grok-imagine-video-1.5</span></li></ul></dd></div></dl></div></section>
+<section class="detail-section wrap workspace-start-section" id="workspace-faq" aria-labelledby="workspace-start-title">
+ <div class="workspace-start-inner">
+  <div class="workspace-start-faq">
+   <header class="section-heading workspace-faq-heading">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="workspace-start-title" class="product-section-title">常见问题</h2>
+    <p class="workspace-faq-description">关于使用方式、项目准备和企业接入，先了解你关心的问题。</p>
+   </header>
+   <div class="faq-list workspace-faq-list">
+    <details v-for="(item,index) in workspaceFaq" :key="item.q" name="workspace-questions" :open="index===1">
+     <summary><span class="workspace-faq-number" aria-hidden="true">{{String(index+1).padStart(2,'0')}}</span><span class="workspace-faq-question">{{item.q}}</span><span class="workspace-faq-toggle" aria-hidden="true">+</span></summary>
+     <p>{{item.a}}</p>
+    </details>
+   </div>
+   <aside class="workspace-faq-help" aria-labelledby="workspace-manual-title">
+    <h3 id="workspace-manual-title">还有其他问题？</h3>
+    <p>查看使用手册，了解安装配置与项目操作。</p>
+    <a class="button button-green workspace-faq-manual" href="/support/manual" @click="navigate('/support/manual',$event)">查看手册 <Icon name="arrow"/></a>
+   </aside>
+  </div>
+ </div>
+</section>
  </template>
  <template v-else>
   <api-square-page @navigate="navigate" @visit-api="visitApi" @contact="openModal('qr-support')"></api-square-page>
@@ -219,8 +209,25 @@
 <NewsPage v-else-if="page==='news'" :slug="newsSlug" @navigate="navigate"/>
 <ContentPage v-else :page-key="page" @navigate="navigate" @download="requestDownload" @visit-api="visitApi" @contact="openModal('qr-support')"/>
 <div class="site-ending" :class="{'home-ending':page==='home','workspace-ending':page==='workspace','api-ending':page==='api'}" :id="page==='home'?'about':undefined">
- <section v-if="page==='workspace'" class="closing-section"><div class="wrap closing-inner"><div><h2 class="product-section-title">立即下载，开始你的空间项目</h2></div><button type="button" class="button button-green" aria-haspopup="dialog" @click="requestDownload">立即下载 <Icon name="download"/></button></div></section>
- <section v-if="page==='api'" class="api2-final"><div class="wrap"><h2 class="product-section-title">{{t('简化模型接入')}} {{t('专注开发与设计')}}</h2><p>{{t('按需选择模型与接入方案')}}</p><button class="button button-green" @click="visitApi">{{t('访问模型广场')}}<Icon name="arrow"/></button></div></section>
+ <section v-if="page==='api'" class="api2-final api2-orbit-final" id="api-start" aria-labelledby="api2-final-title"><div class="wrap"><div class="api2-model-orbit" aria-hidden="true">
+    <svg class="api2-orbit-line" viewBox="0 0 640 220" preserveAspectRatio="none" fill="none"><path d="M40 190C64-24 576-24 600 190"/></svg>
+    <span class="api2-orbit-node orbit-code"><Icon name="code"/><small>Claude Code</small></span>
+    <span class="api2-orbit-node orbit-claude"><img src="/billus-ai-website-preview/assets/model-brands/anthropic.png" alt="" width="40" height="40"><small>Claude</small></span>
+    <span class="api2-orbit-node orbit-gemini"><img src="/billus-ai-website-preview/assets/model-brands/gemini.png" alt="" width="40" height="40"><small>Gemini</small></span>
+    <span class="api2-orbit-node orbit-openai"><img src="/billus-ai-website-preview/assets/model-brands/openai.png" alt="" width="40" height="40"><small>OpenAI</small></span>
+    <span class="api2-orbit-node orbit-codex"><Icon name="screen"/><small>Codex</small></span>
+    <span class="api2-orbit-center"><img src="/billus-ai-website-preview/assets/brand-mark.webp" alt="" width="56" height="56"></span>
+   </div><h2 id="api2-final-title" class="product-section-title">{{t('简化模型接入')}} {{t('专注开发与设计')}}</h2><p>{{t('按需选择模型与接入方案')}}</p><button class="button button-green" @click="visitApi">{{t('访问模型广场')}}<Icon name="arrow"/></button></div></section>
+ <section v-if="page==='workspace'" class="closing-section workspace-download-section" id="workspace-download" aria-labelledby="workspace-download-title">
+  <div class="wrap closing-inner workspace-download-banner">
+   <div class="workspace-download-copy">
+    <h2 id="workspace-download-title" class="product-section-title"><span>开启你的空间项目</span><span>从一次点击开始</span></h2>
+    <p>连接需求、参考资料与企业知识，让方案创作、连续修改和成果整理，在同一项目中自然衔接。</p>
+    <button type="button" class="button button-green workspace-download-action" aria-haspopup="dialog" @click="requestDownload"><span v-text="locale==='en'?'Download WORKSPACE':'下载 WORKSPACE'"></span><Icon name="download"/></button>
+   </div>
+   <figure class="workspace-download-visual"><img src="/billus-ai-website-preview/assets/workspace-download-showcase-revised-20261203.png" alt="WORKSPACE项目工作区与卧室、客厅、书房及餐厅空间方案展示" width="2048" height="1152" loading="lazy" decoding="async"></figure>
+  </div>
+ </section>
  <section v-if="page==='home'" ref="closingBrandRoot" class="about-section about-invitation home-brand-invitation" :data-brand-phase="closingBrandPhase" aria-labelledby="about-title" @pointerdown="finishClosingBrandEntrance" @focusin="finishClosingBrandEntrance"><div class="wrap about-invitation-inner">
   <h2 id="about-title" :aria-label="t('Billus AI 把未来，做成生活。')"><span class="home-closing-wordmark" aria-hidden="true">Billus AI</span> <span class="home-closing-brandline" aria-hidden="true"><span class="home-closing-measure">{{t('把未来，做成生活。')}}</span><span class="home-closing-typed home-closing-typing-active">{{closingBrandTyped}}</span></span></h2>
   <p class="home-brand-positioning home-brand-detail">美好生活产业的智能缔造者</p>
