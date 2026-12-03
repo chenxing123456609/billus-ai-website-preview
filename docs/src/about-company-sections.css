@@ -1,0 +1,58 @@
+/* One fixed viewport, with chapters sharing the original reading layout. */
+html.about-single-screen,html.about-single-screen body{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+html.about-single-screen .site{height:100dvh;min-height:0;overflow:hidden}
+html.about-single-screen .site>.site-ending,html.about-single-screen .site>.company-subnav{display:none}
+html.about-single-screen .site .about-story-page{height:calc(100dvh - var(--about-stage-offset,82px));min-height:0;overflow:hidden}
+html.about-single-screen .site .about-story-hero.about-story-scene{height:100%;min-height:0;max-height:100%;padding:32px 48px 68px;grid-template-rows:minmax(0,1fr);border:0}
+.about-company-background{display:contents}
+html.about-single-screen .site .about-company-section{grid-area:scene;align-self:center;display:block;width:min(800px,100%);max-height:100%;min-height:0;margin:0 auto;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:transparent;border:0}
+html.about-single-screen .site .about-story-reading{align-self:center;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+html.about-single-screen .site .about-company-section::-webkit-scrollbar,html.about-single-screen .site .about-story-reading::-webkit-scrollbar{display:none}
+html.about-single-screen .site .about-story-scene[data-phase=profile] .about-story-reading,html.about-single-screen .site .about-story-scene[data-phase=profile] .about-company-copy>p{transition:none}
+.about-company-inner{width:100%;min-width:0;margin:0 auto;padding:0;text-align:left}
+.site .about-company-inner>h2{margin:0;font-size:34px;line-height:46px;font-weight:500;letter-spacing:0;color:#18231b}
+.about-company-inner>h2:after{content:"";display:block;width:28px;height:2px;margin-top:17px;background:#26332a}
+.about-company-prose{display:grid;gap:28px;margin-top:40px}
+.site .about-company-prose>p{margin:0;font-size:16px;line-height:2.1;color:#3c493d;letter-spacing:.015em;text-wrap:pretty;overflow-wrap:break-word}
+.site .about-company-prose strong{font-weight:600;color:inherit}
+.about-code-canvas{position:absolute;inset:0;z-index:6;display:block;width:100%;height:100%;pointer-events:none}
+.about-code-canvas[data-motion=idle]{visibility:hidden}
+.about-code-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
+.about-chapter-controls{position:absolute;bottom:10px;left:50%;z-index:7;display:flex;align-items:center;gap:20px;transform:translateX(-50%);color:#7b8776}
+.site .about-chapter-controls button{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;transition:color 180ms ease-out}
+.site .about-chapter-controls button:hover{color:var(--brand,#337a27)}
+.site .about-chapter-controls button:disabled{opacity:.3;cursor:default}
+.about-chapter-controls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.about-chapter-counter{font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;letter-spacing:.08em;white-space:nowrap}
+@media(min-width:801px) and (max-height:850px){
+ html.about-single-screen .site .about-story-hero.about-story-scene{padding-top:22px;padding-bottom:60px}
+ .site .about-company-inner>h2{font-size:30px;line-height:40px}
+ .about-company-prose{gap:24px;margin-top:32px}
+ .site .about-company-prose>p{font-size:15px;line-height:1.9}
+}
+@media(max-width:800px){
+ html.about-single-screen .site .about-story-hero.about-story-scene{padding:24px 32px 64px}
+ .site .about-company-inner>h2{font-size:30px;line-height:40px}
+ .about-company-prose{margin-top:35px;gap:28px}
+}
+@media(max-width:520px){
+ html.about-single-screen .site .about-story-hero.about-story-scene{padding-inline:20px}
+ .site .about-company-inner>h2{font-size:28px;line-height:38px}
+ .site .about-company-prose>p{font-size:14px;line-height:2;letter-spacing:0}
+}
+@media(max-width:800px) and (max-height:740px){
+ html.about-single-screen .site .about-story-hero.about-story-scene{padding-top:18px;padding-bottom:58px}
+ html.about-single-screen .site .about-company-prose,html.about-single-screen .site .about-company-copy{gap:16px;margin-top:24px}
+ html.about-single-screen .site .about-company-prose>p,html.about-single-screen .site .about-company-copy>p{line-height:1.85}
+}
+@media(prefers-reduced-motion:reduce){.about-code-canvas{display:none}.site .about-chapter-controls button{transition:none}}
+
+/* Shared pixel typography for all about chapters. */
+@font-face{font-family:"Billus Pixel";src:url('/billus-ai-website-preview/assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+.site .about-story-page .about-story-reading h2,.site .about-story-page .about-company-inner>h2{font-family:"Billus Pixel","OPPO Sans",sans-serif;font-size:36px;font-weight:400;line-height:1.5;letter-spacing:0;font-synthesis:none;color:#285c25}
+@media(max-width:800px){
+ .site .about-story-page .about-story-reading h2,.site .about-story-page .about-company-inner>h2{font-size:30px;line-height:1.5}
+}
+@media(max-width:520px){
+ .site .about-story-page .about-story-reading h2,.site .about-story-page .about-company-inner>h2{font-size:24px}
+}

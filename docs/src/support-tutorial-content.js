@@ -21,7 +21,7 @@ export function applySupportTutorials(content){
    chapters:[{time:0,label:c('空间需求与项目背景','Project background')},{time:18,label:c('资料与项目工作区','References and project workspace')},{time:34,label:c('平面与空间表达','Floor plan and spatial proposal')},{time:54,label:c('方案修改与分析','Revisions and analysis')}]
   }),
   section('learning-path','按顺序开始','Start here','第一次使用时，先完成客户端安装和首次测试，再用基础教程中的小任务熟悉项目工作流','Install the client and complete a first test, then practise the project workflow with the basic tutorials',{
-   links:[link('安装与首次测试','Installation and first test','账号准备 → 客户端安装 → 服务配置 → 测试项目','Account → client installation → service setup → test project','/support/manual/agent/install'),link('基础使用与任务示例','Basic usage and examples','创建项目 → 素材引用 → 图像修改 → 成果复核','Project → references → image editing → output review','/support/manual/agent/basics'),link('Claude Desktop 配置','Claude Desktop setup','桌面工具的下载、配置与重启验证','Download, setup and restart verification for the desktop tool','/support/manual/claude-desktop'),link('Codex 配置','Codex setup','核对使用方式、认证与最小任务测试','Check the interface, authentication and a small test task','/support/manual/codex')]
+   links:[link('安装与首次测试','Installation and first test','账号准备 → 客户端安装 → 服务配置 → 测试项目','Account → client installation → service setup → test project','/support/manual/agent/install'),link('基础使用与任务示例','Basic usage and examples','创建项目 → 素材引用 → 图像修改 → 成果复核','Project → references → image editing → output review','/support/manual/agent/basics')]
   }),
   section('workflow','使用流程','Workflow','将一个项目作为连续工作的上下文，先把资料和目标说明白，再逐轮生成、检查和补充','Keep one project as the context for ongoing work: explain the inputs and goals, then generate, review and refine',{
    steps:[step('整理需求','Define the task','准备平面图、现场图、风格参考与交付目标，标明需要保留的结构和限制','Prepare plans, site photos, references and deliverables; state the structures and constraints to preserve'),step('建立项目','Create a project','创建项目并导入本次资料，按任务选择文字与图像模型','Create a project, import the references and select text and image models for the task'),step('连续修改','Refine the proposal','围绕同一方案逐轮提出局部调整，检查空间结构、比例与商品表现','Request focused changes to the same proposal and review structure, scale and product representation'),step('整理成果','Prepare deliverables','汇总设计说明、PPT、HTML 或报价草稿，核对文件内容和业务数据后再交付','Prepare a brief, PPT, HTML report or quotation draft; check the files and business data before delivery')]
@@ -66,29 +66,136 @@ export function applySupportTutorials(content){
  install.sections.push(section('troubleshooting','遇到问题怎么排查','Troubleshooting','先记录所用版本、发生步骤与错误信息，再对照下面的检查顺序定位问题','Record the version, step and error message, then check the following',{
   faq:[step('配置后仍无法连接','The connection still fails','先核对服务地址、访问权限和模型选择；保存后重启客户端，再用一个简单文字任务测试','Check the service URL, permissions and selected model; save, restart and test with a simple text task'),step('文字正常但图片任务失败','Text works but image tasks fail','单独核对图像模型是否可用、参考图是否已导入，以及本轮任务所需权限和额度','Check image model availability, imported references, permissions and quota for the task'),step('安装或更新遇到系统提示','The system displays an installation warning','先确认安装包来源、发布者和适配版本；无法确认时联系支持，不按演示画面直接修改系统保护设置','Verify the installer source, publisher and version; contact support if uncertain instead of copying changes to system protection settings')]
  }));
+ content['agent-basics'].sectionGroups=[
+  {id:'feature-introduction',title:c('功能介绍','Feature overview'),sectionIds:['use-assets','image-editor-browser','catalog-setup']},
+  {id:'work-usage',title:c('work使用','Work usage'),sectionIds:['first-project','generate','revise','image-blending','product-proportions','render-drawing','documents','html-presentation','review-delivery','word-design-brief']}
+ ];
  content['agent-basics'].sections=[
-  section('first-project','创建项目与选择模型','Create a project and choose models','先建项目，再导入参考资料和说明目标，让后续对话与生成结果保持在同一个工作区','Create a project, import references and explain the goal so conversations and outputs stay together',{
-   steps:[step('创建项目','Create a project','用项目名称区分空间或客户任务，导入平面图、现场图和风格参考','Name the project for the space or client task and import the plan, site photos and style references'),step('说明资料用途','Explain each reference','逐张说明哪张是空间底图，哪张是家具、材质或风格参考，并写出本轮目标','Identify the base space image and the furniture, material or style references; state the goal'),step('选择对应模型','Select models for the task','按任务分别确认文字模型和图像模型，使用当前菜单中已开通的选项','Choose text and image models for the task from the options enabled in your current client')]
+  section('use-assets','企业资产库','Company asset library','先在企业资产库整理家具、材质和商品参考，再在项目中说明要引用哪些资料','Organize furniture, materials and product references in the company asset library, then identify the assets to use in a project',{
+   sourceSlide:8,
+   steps:[
+    step('批量上传并分类','Upload and categorize assets','按素材内容批量上传图片，核对名称和分类，确认具有使用权限','Batch upload images by content, check their names and categories, and confirm usage permissions'),
+    step('编辑资产信息','Edit asset details','补充或修正商品、材质与品牌资料，价格等业务信息保留可核对的来源','Complete or correct product, material and brand details, retaining verifiable sources for prices and other business information'),
+    step('在项目中引用','Reference assets in a project','选取本轮需要的素材，在对话中说明每份资料的用途和希望保留的特征','Select the assets needed for the task and explain the purpose and features to preserve for each reference')
+   ],
+   image:{src:tutorial+'workspace-basics-20261203/08.webp',alt:c('企业资产库中的素材管理与编辑界面示意','Company asset library showing asset management and editing'),caption:c('资产库操作示意，上传后核对分类与资料信息','Asset library example; check categories and details after uploading')}
   }),
-  section('use-assets','维护与调用企业资产','Maintain and use company assets','在设计资产库管理家具、材质、品牌图片与商品资料；先补充信息，再用于项目任务','Manage furniture, materials, brand images and product information in the design asset library before using them in projects',{
-   bullets:[c('按素材内容分类上传，批量上传后核对名称和分组','Upload by content category and check names and groups after a batch upload'),c('商品资料应包含可核对的型号、材质、价格来源和使用权限','Keep verifiable model numbers, materials, pricing sources and usage permissions with product references'),c('在对话中明确引用的素材及其用途，避免只上传图片而不说明目标','Explain which assets to use and why rather than uploading images without a goal')]
+  section('image-editor-browser','图像编辑与浏览器','Image editing and browser','打开项目中的图像，说明本轮编辑目标；需要补充参考时，再用浏览器查找资料','Open an image in the project and state the editing goal; use a browser to find additional references when needed',{
+   sourceSlide:9,
+   steps:[
+    step('打开项目图像','Open a project image','找到需要修改的项目图像，先确认使用的是哪一版方案','Locate the project image to edit and confirm which proposal version it belongs to'),
+    step('说明编辑目标','State the editing goal','写清要调整的区域、对象和方向，同时说明哪些结构与内容保持不变','Identify the area, object and change required, and specify which structures and content to preserve'),
+    step('用浏览器查找参考','Find references in a browser','围绕材质、商品或风格查找参考，核对来源与使用权限后再用于项目','Search for material, product or style references, then check their sources and usage permissions before using them in the project')
+   ],
+   image:{src:tutorial+'workspace-basics-20261203/09.webp',alt:c('项目图像编辑与浏览器参考界面示意','Project image editing and browser reference interfaces'),caption:c('先明确图像修改目标，再补充与任务相关的参考','Define the image editing goal before adding relevant references')}
   }),
-  section('generate','用多张参考图生成方案','Generate a proposal from references','基础教程用空间底图配合沙发、椅子和瓷砖参考图，说明家具与材质关系，再生成第一版空间方案','The basic tutorial combines a room image with sofa, chair and tile references to define furnishings and materials for the first proposal',{
-   example:{title:c('可照着改的任务描述','Example task to adapt'),text:c('根据图1的毛坯房，使用图2的沙发、图3的椅子和图4的瓷砖，生成一版现代简约空间方案；保留原有门窗与墙体关系，补充必要家具，画面比例16:9','Use the unfinished room in image 1, sofa in image 2, chair in image 3 and tiles in image 4 to create a modern minimal proposal; preserve walls, doors and windows, add suitable furniture, and use a 16:9 frame')},
-   bullets:[c('为每张参考图标清用途，先做小范围测试再增加素材','Label each reference and start with a small test before adding more'),c('不要把演示中的图片数量当作所有版本的固定上限，按当前界面提示操作','Follow the current interface limits; the number of images shown in a tutorial is not a universal limit')]
+  section('catalog-setup','维护三库表与报价资料','Maintain business catalogs and quotation references','报价前先整理企业条目、商品与价格依据，不直接沿用未核对的默认资料','Organize company work items, products and pricing references before preparing a quotation; verify default entries before using them',{
+   sourceSlide:10,
+   steps:[
+    step('获取三库维护表','Obtain the catalog maintenance templates','获取当前使用的三库维护表，先查看字段与填写说明','Obtain the catalog maintenance templates in use and review their fields and instructions'),
+    step('补充企业业务资料','Add company business information','按自身施工、软装和采购业务补充条目，不把演示数据直接当作企业标准','Add items for the company construction, furnishing and purchasing work; do not treat demonstration data as company standards'),
+    step('核对单位与价格来源','Check units and pricing sources','逐项核对条目名称、计量单位、单价及来源，缺失或未确认的内容注明待确认','Check item names, units, unit prices and sources; mark missing or unverified information as pending confirmation')
+   ],
+   image:{src:tutorial+'workspace-basics-20261203/10.webp',alt:c('三库维护与商品报价资料界面示意','Business catalog maintenance and product quotation references'),caption:c('报价资料示意，条目、单位和价格以企业复核结果为准','Quotation reference example; company review determines the items, units and prices')}
   }),
-  section('revise','局部修改与多图融合','Local edits and image blending','继续围绕已有方案指出需要保留的部分、需要调整的对象和调整方向；修改后与上一版逐项对照','Identify what to preserve, what to change and how; compare the revision with the previous proposal',{
-   example:{title:c('局部修改示例','Example local edit'),text:c('保留空间结构和其他家具，将右侧沙发移至左侧，并在沙发背景墙增加一幅竖向抽象画；保持家具尺度和整体配色一致','Preserve the room structure and other furniture, move the sofa from the right to the left, and add a vertical abstract painting behind it; keep furniture scale and the overall palette consistent')},
-   bullets:[c('多图融合时说明每张图对应的人物、商品或背景，明确新场景和画幅比例','For image blending, identify the person, product or background in each image and state the new scene and aspect ratio'),c('发现商品过大或位置不对时，针对比例、位置或材质提出具体修正','If a product is too large or misplaced, specify the scale, position or material to correct')]
+  section('first-project','新建项目与保存资料','Create a project and save references','用项目区分不同空间或客户任务，并确认项目文件夹与资料保存位置','Use projects to separate spaces or client tasks and confirm where the project folder and references are stored',{
+   sourceSlide:11,
+   steps:[
+    step('创建并区分项目','Create and identify the project','按客户、空间或任务为项目命名，让后续对话与生成结果围绕同一项目推进','Name the project for its client, space or task so later conversations and outputs stay associated with it'),
+    step('确认保存位置','Confirm the storage location','核对项目文件夹和生成资料的保存位置，便于查找与后续整理','Check where the project folder and generated files are stored so they can be located and organized later'),
+    step('导入并说明资料用途','Import and explain the references','导入底图、家具与材质参考，逐张说明用途；按任务确认当前菜单中可用的文字与图像模型','Import the base image, furniture and material references and explain each one; check the text and image models available in the current menu for the task')
+   ],
+   image:{src:tutorial+'workspace-basics-20261203/11.webp',alt:c('新建项目及项目资料保存位置界面示意','Project creation and project reference storage locations'),caption:c('先区分项目与任务，再确认资料保存位置','Identify the project and task, then confirm where references are stored')}
   }),
-  section('render-drawing','从线稿形成空间表达','Create spatial visuals from drawings','导入线稿后说明建筑或室内类型、材质、色彩、环境和光线，并指出需要保留的轮廓与结构','Import a drawing and specify the building or interior, materials, colors, setting and lighting, including the structure to preserve',{
-   image:{src:assets+'workspace-showcase/render.webp',alt:c('本批项目资料中的室内空间效果参考','Interior rendering from the supplied project materials'),caption:c('空间表达参考，结构与尺寸仍需结合原始资料核对','Spatial reference; verify structure and dimensions against the original documents')}
+  section('generate','用多张参考图生成空间方案','Generate a spatial proposal from references','按底图、沙发、椅子和瓷砖的顺序说明素材关系，尝试生成现代意大利简约空间方案','Identify the base room image, sofa, chair and tiles in order, then try a modern Italian minimalist spatial proposal',{
+   sourceSlide:12,
+   steps:[
+    step('说明每张参考图','Identify each reference image','图1为毛坯房，图2为沙发，图3为椅子，图4为瓷砖，逐项说明如何用于空间','Use image 1 as the unfinished room, image 2 as the sofa, image 3 as the chair and image 4 as the tiles, explaining how each should be used'),
+    step('明确风格与保留内容','Specify the style and what to preserve','说明现代意大利简约方向、16:9画幅，以及需要保留的门窗和墙体结构','Specify a modern Italian minimalist direction, a 16:9 frame, and the door, window and wall structure to preserve'),
+    step('核对界面限制与结果','Check interface limits and results','按当前界面提示添加参考图，不将源稿“最多9张图”视为所有版本的固定上限；生成后复核结构、比例与商品表现','Follow the current interface limits when adding references; the source claim of up to nine images is not a universal limit. Review the structure, proportions and product appearance after generation')
+   ],
+   example:{title:c('空间方案提示词示例','Example spatial proposal prompt'),text:c('根据图1的毛坯房，使用图2的沙发、图3的椅子和图4的瓷砖，生成现代意大利简约风格空间；保留原有门窗与墙体结构，画面比例16:9','Use the unfinished room in image 1, the sofa in image 2, the chair in image 3 and the tiles in image 4 to create a modern Italian minimalist interior; preserve the original doors, windows and wall structure and use a 16:9 frame')},
+   image:{src:tutorial+'workspace-basics-20261203/12.webp',alt:c('毛坯房、沙发、椅子与瓷砖参考及空间方案效果示意','Unfinished room, sofa, chair and tile references with an example spatial proposal'),caption:c('多参考图生成示意，结构与商品表现仍需对照原图复核','Multiple-reference example; compare the structure and product appearance with the source images')}
   }),
-  section('documents','整理 PPT、HTML 和 Word 成果','Prepare PPT, HTML and Word outputs','方案沟通确定后，再说明文档用途、内容结构和输出形式，将已有图像和说明组织成汇报材料','Once the proposal is ready for discussion, specify the purpose, structure and output format to organize existing visuals and notes',{
-   steps:[step('PPT 方案汇报','PPT presentation','说明页数、受众与章节，例如空间分析、设计故事、材质说明和总结；逐页检查内容与图文对应','State the slide count, audience and sections, such as spatial analysis, concept, materials and conclusions; review every slide'),step('HTML 展示','HTML showcase','说明浏览方式、图片顺序和文字层级，生成后检查页面布局与链接','Specify navigation, image order and text hierarchy; review the layout and links'),step('Word 设计说明','Word design brief','汇总设计理念、空间说明与参考图；涉及概算时附上来源和待确认项','Combine the design concept, spatial notes and references; include sources and pending items for any estimates')]
+  section('revise','局部修改与保留结构','Make local edits while preserving structure','围绕已有方案说明局部修改，明确沙发移动位置与背景墙新增内容','Describe local changes to the existing proposal, specifying the sofa position and the addition to the background wall',{
+   sourceSlide:13,
+   steps:[
+    step('定位需要修改的对象','Locate the object to change','指出右侧红圈标出的沙发，说明要将它移至左侧','Identify the sofa marked by the red circle on the right and ask to move it to the left'),
+    step('补充背景墙要求','Specify the background wall addition','要求在沙发背景墙增加一幅竖向抽象油画，其余结构与家具尽量保持不变','Ask for a vertical abstract oil painting on the wall behind the sofa, preserving the remaining structure and furniture'),
+    step('对照上一版复核','Compare with the previous version','检查沙发位置、尺度与画作方向，同时核对未要求修改的结构是否变化','Check the sofa position, scale and painting orientation, and look for changes to structures that were meant to remain unchanged')
+   ],
+   example:{title:c('局部修改提示词示例','Example local editing prompt'),text:c('将右侧红圈标出的沙发移至左侧，并在沙发背景墙增加一幅竖向抽象油画；保留其余空间结构和家具，保持尺度与整体配色协调','Move the sofa marked by the red circle on the right to the left and add a vertical abstract oil painting to the wall behind it; preserve the remaining spatial structure and furniture, with consistent scale and color')},
+   image:{src:tutorial+'workspace-basics-20261203/13.webp',alt:c('沙发位置调整与背景墙新增竖向画作的局部修改示意','Local edit showing a repositioned sofa and a vertical painting on the background wall'),caption:c('局部修改示意，逐项对照需要保留与调整的内容','Local editing example; compare the requested changes and the content to preserve')}
   }),
-  section('review-delivery','三库表与报价草稿','Business catalogs and quotation drafts','先维护企业施工条目、商品资料与报价规则，再将项目方案用于识别、选配和报价整理','Maintain company work items, product information and pricing rules before using the proposal for identification, selection and quotation drafts',{
-   steps:[step('补充企业业务目录','Maintain company catalogs','按自身施工、软装与采购业务补充三库表，不直接使用未核对的默认内容','Adapt the business catalogs to your construction, furnishing and purchasing work; verify default entries'),step('校正识别结果','Correct identified items','对照项目资料检查模型识别、条目映射和计量口径；同一任务尽量保持模型与目录口径一致','Check identified items, catalog mapping and measurement rules against project references; keep the model and catalog basis consistent'),step('人工复核后交付','Review before delivery','复核尺寸、工程量、价格、税费、库存和采购条件，再对外使用报价','Check dimensions, quantities, prices, taxes, stock and purchasing terms before sharing the quotation')]
+  section('image-blending','多图融合与电商场景','Blend references into an e-commerce scene','区分人物、商品与场景底图，让图1–4中的参考元素融入图5场景','Distinguish people, products and the base scene, then combine the reference elements from images 1–4 with the scene in image 5',{
+   sourceSlide:14,
+   steps:[
+    step('分配参考图用途','Assign the references','说明图1–4中的人物、香水、包包等分别用于什么内容，图5作为场景底图','Explain the roles of the people, perfume, bag and other references in images 1–4, using image 5 as the base scene'),
+    step('说明姿态与画幅','Specify pose and aspect ratio','要求人物坐在沙发上，围绕商品组织电商展示场景，画面比例6:9','Ask for the person to sit on the sofa and arrange an e-commerce scene around the products in a 6:9 frame'),
+    step('检查融合关系','Review the composition','核对人物姿态、商品外观、相对尺度和摆放关系，再提出具体修正','Check the pose, product appearance, relative scale and placement before requesting specific corrections')
+   ],
+   example:{title:c('多图融合提示词示例','Example image blending prompt'),text:c('将图1–4中的人物、香水、包包等元素融入图5场景，让人物坐在沙发上，形成电商展示场景，画面比例6:9；保留参考商品的外观特征','Combine the person, perfume, bag and other elements from images 1–4 with the scene in image 5, seat the person on the sofa and create an e-commerce scene in a 6:9 frame; preserve the reference product features')},
+   image:{src:tutorial+'workspace-basics-20261203/14.webp',alt:c('人物、香水、包包参考融入沙发场景的电商视觉示意','E-commerce composition combining person, perfume and bag references in a sofa scene'),caption:c('人物与商品融合示意，检查姿态、尺度与商品还原','Person and product blending example; review pose, scale and product fidelity')}
+  }),
+  section('product-proportions','连续修正商品比例','Refine product proportions in the conversation','发现香水瓶过大时，继续围绕同一方案说明比例问题，保留其他已确认的关系','If the perfume bottle is too large, continue the conversation around the same proposal and preserve the other agreed relationships',{
+   sourceSlide:15,
+   steps:[
+    step('指出比例问题','Identify the scale issue','明确指出香水瓶相对人物、包包或家具过大，避免只说效果不对','State that the perfume bottle is too large relative to the person, bag or furniture rather than giving vague feedback'),
+    step('限定本轮调整范围','Limit the scope of the revision','要求缩小香水瓶，同时保留人物姿态、背景与其他商品的位置关系','Ask to reduce the perfume bottle size while preserving the pose, background and the placement of the other products'),
+    step('连续对照与修正','Compare and refine','对照参考图检查相对尺寸和透视关系；仍不合适时继续说明具体差异','Compare the relative dimensions and perspective with the references, then describe any remaining differences')
+   ],
+   example:{title:c('商品比例修正提示词示例','Example product scale correction prompt'),text:c('当前方案中的香水瓶过大，请缩小香水瓶，使其与人物、包包和场景尺度协调；保持人物姿态、其他商品位置、背景及画幅比例不变','The perfume bottle in this proposal is too large. Reduce its size to fit the person, bag and scene; preserve the pose, other product positions, background and aspect ratio')},
+   image:{src:tutorial+'workspace-basics-20261203/15.webp',alt:c('连续对话中修正香水瓶与人物和包包比例的示意','Conversation-based correction of perfume bottle proportions relative to the person and bag'),caption:c('商品比例修正示意，尺寸与透视仍需人工检查','Product scale correction example; dimensions and perspective require human review')}
+  }),
+  section('render-drawing','从线稿生成海边建筑','Create a coastal building visual from a drawing','导入建筑线稿，说明现代海边建筑方向、色彩和周边环境，并保留原有轮廓与结构关系','Import the building drawing and specify a modern coastal direction, colors and setting while preserving the original outlines and structural relationships',{
+   sourceSlide:16,
+   steps:[
+    step('导入并说明线稿','Import and describe the drawing','指出建筑主体与需要保留的轮廓，不将生成效果直接作为施工依据','Identify the building and outlines to preserve; do not use the generated visual directly as a construction document'),
+    step('描述色彩与环境','Describe colors and surroundings','说明白色混合彩虹色调、绿色建筑、蓝天，以及画面右侧的海面与沙滩','Specify white blended with rainbow tones, green architecture, blue sky, and the sea and beach on the right'),
+    step('复核建筑与场地关系','Review the building and site relationships','对照线稿检查结构、轮廓与场地关系，尺寸和专业结论仍需核验','Compare the structure, outlines and site relationships with the drawing; dimensions and professional conclusions still require verification')
+   ],
+   example:{title:c('线稿渲染提示词示例','Example drawing rendering prompt'),text:c('根据这张建筑线稿生成现代海边建筑效果图：白色混合彩虹色调，绿色建筑，蓝天，画面右侧为海与沙滩；保留原线稿的建筑轮廓与结构关系','Create a modern coastal building visual from this drawing: white blended with rainbow tones, green architecture, blue sky, and the sea and beach on the right; preserve the building outlines and structural relationships in the original drawing')},
+   image:{src:tutorial+'workspace-basics-20261203/16.webp',alt:c('建筑线稿及蓝天、海面与沙滩环境中的现代建筑效果示意','Building drawing and a modern building visual with blue sky, sea and beach'),caption:c('建筑线稿表达示意，效果图不替代结构与尺寸核验','Building drawing visualization example; the visual does not replace structural and dimensional checks')}
+  }),
+  section('documents','制作 PPT 方案汇报','Prepare a PPT proposal presentation','将已有设计图组织为10页汇报，第2–5页解析设计图，其余页面说明设计故事与方案内容','Organize the existing design images into a 10-slide presentation, analyzing the images on slides 2–5 and using the remaining slides for the design story and proposal explanation',{
+   sourceSlide:17,
+   steps:[
+    step('明确总页数与分工','Specify the slide count and purpose','要求共10页，并明确第2–5页用于解析现有设计图','Request 10 slides in total and assign slides 2–5 to analyzing the existing design images'),
+    step('补充故事与说明','Add the story and explanation','其余页面围绕已有方案整理设计故事与说明，不补造项目事实','Use the remaining slides for the design story and explanation based on the existing proposal; do not invent project facts'),
+    step('逐页检查汇报内容','Review every slide','核对图文对应、文字可读性和内容顺序，再根据实际汇报需要修改','Check image and text alignment, legibility and content order, then revise for the intended presentation')
+   ],
+   example:{title:c('PPT 汇报提示词示例','Example PPT presentation prompt'),text:c('请根据现有设计图整理一份10页PPT方案汇报，第2–5页解析设计图，其余页面介绍设计故事与方案说明；使用已有资料，生成后逐页核对图文对应','Prepare a 10-slide PPT proposal presentation from the existing design images. Use slides 2–5 to analyze the images and the remaining slides for the design story and proposal explanation; use existing references and review the image and text alignment slide by slide')},
+   image:{src:tutorial+'workspace-basics-20261203/17.webp',alt:c('设计图解析与方案故事的 PPT 汇报页面示意','PPT presentation examples with design image analysis and a proposal story'),caption:c('方案汇报示意，生成后逐页复核内容与图文关系','Proposal presentation example; review the content and image-text relationship on every slide')}
+  }),
+  section('html-presentation','制作 HTML 轮播展示','Prepare an HTML slideshow','将已有装修方案整理为轮播式 HTML 展示，用古典风格点缀页面','Organize the existing renovation proposal into an HTML slideshow with classical decorative accents',{
+   sourceSlide:18,
+   steps:[
+    step('整理展示内容','Organize the content','确定方案图片、说明文字与展示顺序，避免混用不同版本资料','Choose the proposal images, notes and display order without mixing different versions'),
+    step('说明页面与风格要求','Specify the layout and style','明确使用轮播形式，加入古典风格点缀，并保留清楚的文字层级与切换入口','Specify a slideshow, classical decorative accents, clear text hierarchy and visible navigation controls'),
+    step('检查布局、链接与切换','Check layout, links and navigation','在浏览器中检查图文是否遮挡，逐项测试链接与轮播切换','Open the result in a browser, check for overlapping images and text, and test the links and slideshow navigation')
+   ],
+   example:{title:c('HTML 展示提示词示例','Example HTML slideshow prompt'),text:c('将这份装修方案整理为轮播式HTML展示，加入古典风格点缀；按已有方案安排图片与说明，保持清楚的文字层级和切换入口','Turn this renovation proposal into an HTML slideshow with classical decorative accents; arrange the existing images and notes with clear text hierarchy and visible navigation controls')},
+   image:{src:tutorial+'workspace-basics-20261203/18.webp',alt:c('带古典装饰点缀的装修方案 HTML 轮播页面示意','HTML slideshow of a renovation proposal with classical decorative accents'),caption:c('HTML 展示示意，使用前检查布局、链接与轮播切换','HTML slideshow example; check the layout, links and navigation before use')}
+  }),
+  section('review-delivery','整理与复核业务报价','Prepare and review business quotations','先形成报价草稿，再校正识别结果与三库一表映射，人工复核后才对外使用','Prepare a quotation draft, correct identified items and their mapping to the business catalogs and quotation table, and complete human review before sharing',{
+   sourceSlide:19,
+   steps:[
+    step('先生成报价草稿','Prepare a quotation draft','结合项目方案与已维护的业务资料整理草稿，缺失依据或无法核定的条目标记待确认','Use the proposal and maintained business references to prepare a draft, marking items with missing evidence or unverified values as pending confirmation'),
+    step('校正识别与条目映射','Correct identification and catalog mapping','核对识别结果、三库一表映射与计量口径，尽量在同一模型中连续处理','Check the identified items, their catalog and quotation table mapping, and measurement rules; continue with the same model where possible'),
+    step('人工复核后交付','Review before delivery','复核工程量、单位、单价、税费与来源，并确认库存和采购条件，再对外使用报价','Review quantities, units, unit prices, taxes and sources, and confirm stock and purchasing terms before sharing the quotation')
+   ],
+   example:{title:c('报价草稿提示词示例','Example quotation draft prompt'),text:c('请依据本项目方案和已维护的三库一表生成报价草稿，列出识别条目、工程量、单位、单价及依据；无法核定的内容标记为待确认，供人工复核后使用','Prepare a quotation draft using this proposal and the maintained business catalogs and quotation table. List identified items, quantities, units, unit prices and their sources; mark unverified information as pending confirmation for human review')},
+   image:{src:tutorial+'workspace-basics-20261203/19.webp',alt:c('项目报价草稿及业务条目识别与映射界面示意','Project quotation draft with business item identification and catalog mapping'),caption:c('业务报价示意，识别、工程量、价格与税费均需人工复核','Business quotation example; identification, quantities, prices and taxes require human review')}
+  }),
+  section('word-design-brief','编写 Word 设计说明','Write a Word design brief','将已有设计理念、空间说明与参考图整理为 Word 报告，嵌入概算表并标明待确认项','Organize the existing design concept, spatial notes and reference images into a Word report with an estimate table and clearly marked pending items',{
+   sourceSlide:20,
+   steps:[
+    step('整理设计说明资料','Organize the design references','汇总现有方案的设计理念、空间说明和参考图，检查内容与项目一致','Collect the existing concept, spatial notes and reference images and check that they match the project'),
+    step('说明文档风格与表格','Specify the document style and table','要求采用古典底色并嵌入概算表，表格与设计说明使用相同的项目资料','Request a classical background treatment and an embedded estimate table based on the same project references as the design brief'),
+    step('标记并复核未核定项','Mark and review unverified items','未核定的数量与单价标记待确认，复核图文、表格与计算口径后再交付','Mark unverified quantities and unit prices as pending confirmation, then review images, text, tables and calculation rules before delivery')
+   ],
+   example:{title:c('Word 设计说明提示词示例','Example Word design brief prompt'),text:c('生成一份Word设计说明报告，整理现有设计理念、空间说明和参考图，采用古典底色，并嵌入概算表；未核定的数量和单价请标注待确认','Prepare a Word design brief using the existing design concept, spatial notes and reference images, with a classical background treatment and an embedded estimate table; mark unverified quantities and unit prices as pending confirmation')},
+   image:{src:tutorial+'workspace-basics-20261203/20.webp',alt:c('采用古典底色并包含设计说明与概算表的 Word 报告示意','Word report with a classical background, design brief and estimate table'),caption:c('Word 报告示意，概算表中的未核定数据需注明待确认','Word report example; mark unverified estimate table values as pending confirmation')}
   })
  ];
  content['claude-desktop']={path:'/support/manual/claude-desktop',title:c('Claude Desktop 安装配置教程','Claude Desktop installation and setup'),group:'工具安装配置',lead:c('对应本批桌面工具视频，按下载、配置与验证的顺序操作','Follow the supplied desktop tutorial through download, setup and verification'),sections:[

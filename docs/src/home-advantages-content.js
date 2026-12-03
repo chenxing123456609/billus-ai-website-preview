@@ -24,7 +24,7 @@ export const homeAdvantages=[
   keywords:c('企业标准 · 系统接入 · 定制部署','Company standards · System integration · Custom deployment')}
 ];
 c('毕鲁斯的','Billus');c('五个核心优势','Five core strengths');
-c('以行业积淀','Grounded in industry');c('驱动持续创新','driven by innovation');
+c('连接设计与业务','Connecting design and business');c('让项目更高效','for more efficient projects');
 c('以行业理解连接技术、数据与交付','Connecting industry insight, technology, data and delivery');
 c('选择核心优势','Choose a core strength');c('暂停优势轮播','Pause strengths carousel');c('播放优势轮播','Play strengths carousel');
 c('上一项优势','Previous strength');c('下一项优势','Next strength');c('核心优势图片','Core strength images');

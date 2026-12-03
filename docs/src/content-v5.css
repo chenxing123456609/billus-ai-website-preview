@@ -59,6 +59,21 @@ footer.full-footer{--page:#000;--surface:#000;--soft:#000;--text:#f5f5f5;--muted
 .docs-toc a[aria-current=location]{color:var(--brand)}
 .docs-toc a[aria-current=location]:before{position:absolute;content:"";width:2px;background:var(--brand);left:-18px;top:6px;bottom:6px}
 .docs-inline-toc{display:none}
+/* Grouped tutorial chapters share the same hierarchy in the article and TOCs. */
+.site .support-documentation .docs-section-group-title{margin:40px 0 0;font-size:28px;line-height:38px;font-weight:700;scroll-margin-top:115px}
+.site .support-documentation .docs-grouped-section{padding-top:24px}
+.site .support-documentation .docs-grouped-section>.docs-section-title{margin:0 0 16px;font-size:22px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.site .support-documentation .docs-grouped-section .docs-tutorial-steps h4,
+.site .support-documentation .docs-grouped-section .docs-task-example h4{margin:0 0 8px;font-size:18px;line-height:28px;font-weight:700}
+.site .support-documentation .docs-grouped-toc{display:flex;flex-direction:column;gap:12px}
+.site .support-documentation .docs-toc-group>summary{min-height:44px;padding:10px 0;line-height:24px;list-style-position:inside;color:var(--text);cursor:pointer}
+.site .support-documentation .docs-toc-group>summary>a{display:inline;min-height:0;padding:0;font-weight:700;color:var(--text)}
+.site .support-documentation .docs-toc-children{display:flex;flex-direction:column;gap:2px}
+.site .support-documentation .docs-toc-children>a{padding-inline-start:24px}
+@media(max-width:800px){
+ .site .support-documentation .docs-section-group-title{margin-top:32px;font-size:24px;line-height:32px;scroll-margin-top:95px}
+ .site .support-documentation .docs-grouped-section>.docs-section-title{font-size:20px;line-height:28px}
+}
 .docs-bottom-links{display:flex;flex-wrap:wrap;gap:20px;padding-top:24px;margin-top:37px;border-top:1px solid var(--line);font-size:12px;color:var(--brand)}
 .company-reading-hero{padding-block:52px 34px}
 .company-reading-hero h1{font-size:42px;letter-spacing:-.035em;line-height:1.25;margin:16px 0 20px}

@@ -16,7 +16,7 @@ export default{
   function draw(){
    if(!context||!source)return;
    context.setTransform(dpr,0,0,dpr,0,0);context.clearRect(0,0,width,height);
-   context.font=`${(source.glyphSize||7)*scale}px Consolas,monospace`;context.textAlign='center';context.textBaseline='middle';
+   context.font=`${Math.max(7.5,8.8*scale)}px Consolas,monospace`;context.textAlign='center';context.textBaseline='middle';
    for(const bucket of buckets){
     context.beginPath();
     for(const point of bucket.points){if(!point.glyph){context.moveTo(point.x+point.r,point.y);context.arc(point.x,point.y,point.r,0,Math.PI*2);}}
@@ -80,8 +80,12 @@ export default{
    canvas.value.width=Math.round(width*dpr);canvas.value.height=Math.round(height*dpr);
    const b=source.bounds,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
    scale=Math.min(width*.9/(b[2]-b[0]),height*.96/(b[3]-b[1]));
-   particles=source.points.map(([x,y,r,color,opacity,sx,sy,glyph])=>({hx:width/2+(x-cx)*scale,hy:height/2+(y-cy)*scale,r:r*scale,color,opacity,glyph:glyph||'',sx:sx*scale,sy:sy*scale,x:0,y:0,vx:0,vy:0}));
-   const groups=new Map();for(const point of particles){const key=point.color*10+point.opacity;if(!groups.has(key))groups.set(key,{color:source.colors[point.color],opacity:point.opacity/10,points:[]});groups.get(key).points.push(point);}buckets=[...groups.values()];
+   // A wider glyph grid keeps the enlarged characters individually readable.
+   const cells=new Set(),cellX=Math.max(6,5.5/scale),cellY=Math.max(8,7.5/scale);
+   const points=source.points.filter(([x,y])=>{const cell=Math.round(x/cellX)+':'+Math.round(y/cellY);if(cells.has(cell))return false;cells.add(cell);return true;});
+   particles=points.map(([x,y,r,color,opacity,sx,sy,glyph])=>({hx:width/2+(x-cx)*scale,hy:height/2+(y-cy)*scale,r:r*scale,color,opacity,glyph:glyph||'',sx:sx*scale,sy:sy*scale,x:0,y:0,vx:0,vy:0}));
+   const colors=['#285c25','#4f7c39','#a7bd92','#397b29'];
+   const groups=new Map();for(const point of particles){const key=point.color*10+point.opacity;if(!groups.has(key))groups.set(key,{color:colors[point.color],opacity:point.color===2?.24:Math.min(.94,.38+point.opacity*.08),points:[]});groups.get(key).points.push(point);}buckets=[...groups.values()];
    if(!ready.value&&!props.disperse&&!motion.matches)gather();
    else if(wasAnimating&&(gathering||props.disperse)&&oldParticles.length===particles.length&&!motion.matches){
     particles.forEach((point,index)=>{const old=oldParticles[index];point.x=old.x+(width-oldWidth)/2;point.y=old.y;point.vx=old.vx;point.vy=old.vy;});
